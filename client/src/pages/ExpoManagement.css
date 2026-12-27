@@ -1,0 +1,353 @@
+
+.expo-management {
+  width: 100%;
+}
+
+.expo-heading,
+.expo-form-heading,
+.expo-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.expo-heading {
+  margin-bottom: 25px;
+}
+
+.expo-heading h2 {
+  margin-bottom: 7px;
+}
+
+.expo-heading p {
+  color: #777;
+}
+
+.expo-primary-button,
+.expo-secondary-button,
+.expo-edit-button,
+.expo-delete-button,
+.expo-close-button {
+  border: none;
+  border-radius: 6px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.expo-primary-button {
+  background: #d4af37;
+  color: #171717;
+}
+
+.expo-primary-button:hover {
+  background: #bd9825;
+}
+
+.expo-secondary-button {
+  background: #e9e9e9;
+  color: #333;
+}
+
+.expo-secondary-button:hover {
+  background: #d9d9d9;
+}
+
+.expo-primary-button:disabled,
+.expo-secondary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.expo-alert {
+  padding: 13px 16px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+}
+
+.expo-error {
+  background: #ffe5e5;
+  color: #a52222;
+}
+
+.expo-success {
+  background: #e1f6e8;
+  color: #20743a;
+}
+
+.expo-form-card,
+.expo-table-card {
+  background: white;
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.expo-form-heading {
+  margin-bottom: 22px;
+}
+
+.expo-form-heading h3,
+.expo-table-heading h3 {
+  margin: 0;
+}
+
+.expo-close-button {
+  background: #eeeeee;
+  padding: 8px 12px;
+}
+
+.expo-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.expo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.expo-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.expo-field input,
+.expo-field textarea,
+.expo-field select,
+.expo-toolbar input,
+.expo-toolbar select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font: inherit;
+  background: white;
+}
+
+.expo-field input:focus,
+.expo-field textarea:focus,
+.expo-field select:focus,
+.expo-toolbar input:focus,
+.expo-toolbar select:focus {
+  outline: none;
+  border-color: #d4af37;
+}
+
+.expo-full-width {
+  grid-column: 1 / -1;
+}
+
+.expo-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.expo-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 200px auto;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.expo-table-heading {
+  margin-bottom: 20px;
+}
+
+.expo-table-heading span {
+  color: #777;
+  font-size: 13px;
+}
+
+.expo-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.expo-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 750px;
+}
+
+.expo-table th,
+.expo-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.expo-table th {
+  color: #777;
+  background: #fafafa;
+  font-weight: 600;
+}
+
+.expo-table td strong,
+.expo-table td small {
+  display: block;
+}
+
+.expo-table td small {
+  color: #888;
+  margin-top: 5px;
+}
+
+.expo-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-draft {
+  background: #eeeeee;
+  color: #555;
+}
+
+.status-published {
+  background: #e0f5e6;
+  color: #20743a;
+}
+
+.status-cancelled {
+  background: #ffe4e4;
+  color: #a52222;
+}
+
+.status-completed {
+  background: #e1eaff;
+  color: #2854a0;
+}
+
+.expo-row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.expo-edit-button {
+  background: #e6efff;
+  color: #2454a0;
+}
+
+.expo-delete-button {
+  background: #ffe5e5;
+  color: #a52222;
+}
+
+.expo-edit-button:hover {
+  background: #d4e3ff;
+}
+
+.expo-delete-button:hover {
+  background: #ffd1d1;
+}
+
+.expo-empty {
+  text-align: center;
+  color: #777;
+  padding: 30px 10px;
+}
+
+@media (max-width: 700px) {
+  .expo-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .expo-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .expo-full-width {
+    grid-column: auto;
+  }
+
+  .expo-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .expo-form-card,
+  .expo-table-card {
+    padding: 15px;
+  }
+}
+
+/* ADMIN NEON POLISH */
+.app .expo-form-card,
+.app .expo-table-card {
+  background: linear-gradient(145deg, #111827, #0b1120);
+  color: #f2f5ff;
+  border: 1px solid rgba(0, 225, 255, .25);
+  box-shadow: 0 0 16px rgba(0, 225, 255, .07);
+  transition: .25s ease;
+}
+.app .expo-form-card:hover,
+.app .expo-table-card:hover {
+  border-color: rgba(255, 45, 149, .55);
+  box-shadow: 0 0 18px rgba(255, 45, 149, .12);
+}
+.app .expo-field label,
+.app .expo-form-heading,
+.app .expo-table-heading,
+.app .expo-table td {
+  color: #e8edff;
+}
+.app .expo-table th {
+  background: #192438;
+  color: #13d9ff;
+}
+.app .expo-table td,
+.app .expo-table th {
+  border-color: rgba(0, 225, 255, .13);
+}
+.app .expo-table td small,
+.app .expo-table-heading span {
+  color: #9ba9c0;
+}
+.app .expo-primary-button,
+.app .expo-edit-button {
+  background: #13d9ff;
+  color: #07111d;
+}
+.app .expo-secondary-button,
+.app .expo-close-button {
+  background: #252d40;
+  color: #f2f5ff;
+}
+.app .expo-delete-button {
+  background: #401b30;
+  color: #ff75b7;
+}
+.app .expo-primary-button:hover,
+.app .expo-edit-button:hover,
+.app .expo-secondary-button:hover,
+.app .expo-close-button:hover,
+.app .expo-delete-button:hover {
+  filter: brightness(1.2);
+  box-shadow: 0 0 12px rgba(0, 225, 255, .2);
+}
+
+/* Compact Expo Management Typography */
+.app .expo-field label { font-size: 13px; }
+.app .expo-field input,
+.app .expo-field textarea,
+.app .expo-field select,
+.app .expo-toolbar input,
+.app .expo-toolbar select { font-size: 13px; }
+.app .expo-table th,
+.app .expo-table td { font-size: 13px; }
+.app .expo-primary-button,
+.app .expo-secondary-button,
+.app .expo-edit-button,
+.app .expo-delete-button { font-size: 13px; }

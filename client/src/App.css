@@ -1,0 +1,877 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #202124;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #171717;
+  color: white;
+  padding: 30px 20px;
+  flex-shrink: 0;
+}
+
+.sidebar h2 {
+  color: #d4af37;
+  font-size: 25px;
+  margin-bottom: 45px;
+}
+
+.sidebar-label {
+  color: #999;
+  font-size: 12px;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar nav a {
+  color: #ccc;
+  text-decoration: none;
+  padding: 13px 15px;
+  border-radius: 7px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: #d4af37;
+  color: #171717;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  background: white;
+  padding: 22px 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.topbar h1 {
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.topbar p {
+  color: #777;
+  font-size: 14px;
+}
+
+.admin-info {
+  background: #f5f0df;
+  color: #8a6d13;
+  padding: 11px 18px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.dashboard-content {
+  padding: 35px;
+}
+
+.dashboard-content > h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.dashboard-content > p {
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  border-left: 4px solid #d4af37;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card h3 {
+  color: #777;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.stat-card h2 {
+  font-size: 30px;
+  color: #171717;
+}
+
+.activity-section {
+  background: white;
+  padding: 25px;
+  margin-top: 30px;
+  border-radius: 10px;
+  border: 1px solid #eee;
+}
+
+.activity-section h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.activity-section p {
+  color: #777;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 210px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 20px;
+  }
+
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .topbar {
+    padding: 20px;
+  }
+
+  .dashboard-content {
+    padding: 20px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+
+.activity-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-item strong {
+  display: block;
+  color: #9a7b18;
+  text-transform: capitalize;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.activity-item p {
+  color: #444;
+  font-size: 14px;
+}
+
+.activity-item small {
+  color: #888;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.error-message {
+  color: #d32f2f;
+  margin: 12px 0;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(245, 45, 187, 0.24), transparent 38%),
+    radial-gradient(ellipse at 85% 75%, rgba(19, 217, 255, 0.22), transparent 40%),
+    linear-gradient(135deg, #05050b, #100817 50%, #030b14);
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  padding: 42px 38px;
+  box-sizing: border-box;
+  border: 1px solid rgba(19, 217, 255, 0.55);
+  border-radius: 20px;
+  background: rgba(8, 9, 19, 0.88);
+  box-shadow:
+    0 0 25px rgba(245, 45, 187, 0.22),
+    0 0 45px rgba(19, 217, 255, 0.14),
+    inset 0 0 25px rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(18px);
+}
+
+.login-card h1 {
+  text-align: center;
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(90deg, #ff3dbd, #f4f4ff, #19d9ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-card > p {
+  text-align: center;
+  color: #b9c3d5;
+  margin: 0 0 30px;
+}
+
+.login-card label {
+  display: block;
+  margin: 18px 0 8px;
+  color: #e8eaf5;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #41465b;
+  border-radius: 9px;
+  outline: none;
+  background: rgba(4, 7, 16, 0.9);
+  color: #ffffff;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-card input::placeholder {
+  color: #81899d;
+}
+
+.login-card input:focus {
+  border-color: #18d9ff;
+  box-shadow: 0 0 0 3px rgba(19, 217, 255, 0.12),
+              0 0 15px rgba(19, 217, 255, 0.16);
+}
+
+.login-card button[type="submit"] {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #f52dbb, #a64dff, #13d9ff);
+  color: #080711;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-card button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(245, 45, 187, 0.35),
+              0 0 25px rgba(19, 217, 255, 0.25);
+}
+
+.login-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.login-card .error-message {
+  color: #ff8da9;
+  background: rgba(255, 61, 120, 0.1);
+  border: 1px solid rgba(255, 61, 120, 0.3);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+@media (max-width: 520px) {
+  .login-card {
+    padding: 32px 23px;
+  }
+
+  .login-card h1 {
+    font-size: 32px;
+  }
+}
+
+
+
+.loading-message {
+  text-align: center;
+  margin-top: 100px;
+}
+
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.chart-card {
+  background: white;
+  padding: 25px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+}
+
+.chart-card h2 {
+  font-size: 19px;
+  margin-bottom: 25px;
+}
+
+.chart-item {
+  margin-bottom: 22px;
+}
+
+.chart-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+
+.chart-track {
+  height: 10px;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  background: #d4af37;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+@media (max-width: 700px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.refresh-button,
+.logout-button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.refresh-button {
+  background: #d4af37;
+  color: #171717;
+}
+
+.refresh-button:hover {
+  background: #bd9825;
+}
+
+.refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.logout-button {
+  background: #171717;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .header-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* EventSphere Neon Exhibition Background */
+.login-container {
+  background:
+    linear-gradient(rgba(3, 4, 12, 0.48), rgba(3, 4, 12, 0.62)),
+    url("/images/eventsphere-neon-hall.png") center center / cover no-repeat,
+    #05050b;
+}
+
+
+
+/* ==========================================
+   EVENTSPHERE ADMIN - NEON DASHBOARD THEME
+   Black + Neon Pink + Electric Cyan
+   ========================================== */
+
+.app {
+  background: #070912;
+  color: #edf3ff;
+}
+
+/* Sidebar */
+.app .sidebar {
+  background: linear-gradient(180deg, #0b0e19, #090b13);
+  border-right: 1px solid rgba(0, 225, 255, 0.22);
+  box-shadow: 5px 0 25px rgba(0, 225, 255, 0.04);
+}
+
+.app .sidebar h2 {
+  background: linear-gradient(90deg, #ff3dbd, #f4f4ff, #19d9ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 20px rgba(255, 61, 189, 0.15);
+}
+
+.app .sidebar-label {
+  color: #8190a9;
+}
+
+.app .sidebar nav a {
+  color: #b8c4d8;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.app .sidebar nav a:hover,
+.app .sidebar nav a.active {
+  color: #ffffff;
+  background: linear-gradient(100deg, rgba(255, 61, 189, 0.2), rgba(19, 217, 255, 0.13));
+  border-color: rgba(0, 225, 255, 0.42);
+  box-shadow: 0 0 16px rgba(0, 225, 255, 0.1);
+  transform: translateX(3px);
+}
+
+/* Main area and header */
+.app .main-content {
+  background:
+    radial-gradient(ellipse at 85% 5%, rgba(0, 225, 255, 0.055), transparent 35%),
+    radial-gradient(ellipse at 15% 55%, rgba(255, 22, 143, 0.045), transparent 38%),
+    #080b14;
+}
+
+.app .topbar {
+  background: rgba(11, 14, 25, 0.96);
+  color: #f3f6ff;
+  border-bottom: 1px solid rgba(0, 225, 255, 0.2);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.app .topbar h1 {
+  color: #f5f7ff;
+}
+
+.app .topbar p {
+  color: #9aa8bf;
+}
+
+.app .admin-info {
+  background: rgba(0, 225, 255, 0.09);
+  color: #63eaff;
+  border: 1px solid rgba(0, 225, 255, 0.25);
+}
+
+.app .dashboard-content {
+  color: #edf3ff;
+}
+
+.app .dashboard-content > h2 {
+  color: #f4f6ff;
+}
+
+.app .dashboard-content > p {
+  color: #9aa8bf;
+}
+
+/* Statistics cards */
+.app .stat-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #151a29, #0e1220);
+  border: 1px solid rgba(0, 225, 255, 0.2);
+  border-left: 3px solid #00dfff;
+  border-radius: 13px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.app .stat-card:nth-child(2n) {
+  border-left-color: #ff3dbd;
+}
+
+.app .stat-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 225, 255, 0.65);
+  box-shadow: 0 10px 28px rgba(0, 225, 255, 0.1);
+}
+
+.app .stat-card h3 {
+  color: #a9b6cc;
+}
+
+.app .stat-card h2 {
+  color: #f5f7ff;
+}
+
+/* Live data charts */
+.app .charts-grid {
+  gap: 22px;
+}
+
+.app .chart-card {
+  background: linear-gradient(145deg, #151a29, #0d111d);
+  border: 1px solid rgba(0, 225, 255, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 7px 24px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.app .chart-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 61, 189, 0.5);
+  box-shadow: 0 10px 28px rgba(255, 61, 189, 0.08);
+}
+
+.app .chart-card h2 {
+  color: #f2f5ff;
+}
+
+.app .chart-info {
+  color: #b9c6da;
+}
+
+.app .chart-info strong {
+  color: #ffffff;
+}
+
+.app .chart-track {
+  background: #252b3d;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.app .chart-bar {
+  background: linear-gradient(90deg, #ff3dbd, #a64dff, #13d9ff);
+  box-shadow: 0 0 12px rgba(0, 225, 255, 0.28);
+  min-width: 0;
+}
+
+/* Activity section */
+.app .activity-section {
+  background: linear-gradient(145deg, #151a29, #0d111d);
+  border: 1px solid rgba(0, 225, 255, 0.2);
+  border-radius: 13px;
+}
+
+.app .activity-section h2 {
+  color: #f2f5ff;
+}
+
+.app .activity-section p,
+.app .activity-item p {
+  color: #b5c1d5;
+}
+
+.app .activity-item {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.app .activity-item strong {
+  color: #ff72ca;
+}
+
+.app .activity-item small {
+  color: #8795ad;
+}
+
+/* Header buttons */
+.app .refresh-button,
+.app .logout-button {
+  transition: all 0.22s ease;
+}
+
+.app .refresh-button:hover:not(:disabled),
+.app .logout-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(0, 225, 255, 0.2);
+}
+
+/* Error and keyboard focus */
+.app .error-message {
+  color: #ff8da9;
+}
+
+.app button:focus-visible,
+.app a:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 3px;
+}
+
+/* Responsive polish */
+@media (max-width: 600px) {
+  .app .sidebar {
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 225, 255, 0.22);
+  }
+
+  .app .sidebar nav a:hover,
+  .app .sidebar nav a.active {
+    transform: none;
+  }
+
+  .app .topbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .app .header-actions {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ==========================================
+   ADMIN SHARED NEON FORM CONTROLS
+   ========================================== */
+
+.app input,
+.app select,
+.app textarea {
+  background: #101625 !important;
+  color: #f2f5ff !important;
+  border: 1px solid rgba(0, 225, 255, 0.28) !important;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  color-scheme: dark;
+}
+
+.app input::placeholder,
+.app textarea::placeholder {
+  color: #8996ad !important;
+  opacity: 1;
+}
+
+.app select option {
+  background: #101625;
+  color: #f2f5ff;
+}
+
+.app input:focus,
+.app select:focus,
+.app textarea:focus {
+  outline: none;
+  border-color: #13d9ff !important;
+  box-shadow: 0 0 0 3px rgba(19, 217, 255, 0.13),
+              0 0 12px rgba(19, 217, 255, 0.12);
+}
+
+.app input:disabled,
+.app select:disabled,
+.app textarea:disabled {
+  background: #171d2b !important;
+  color: #9ba7ba !important;
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.app button:not(:disabled) {
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.app button:hover:not(:disabled) {
+  box-shadow: 0 0 14px rgba(0, 225, 255, 0.18);
+}
+
+.app input[type="checkbox"],
+.app input[type="radio"] {
+  accent-color: #13d9ff;
+}
+
+/* Shared admin card hover polish */
+.app .dashboard-content > div,
+.app .dashboard-content > section {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+/* ==========================================
+   ADMIN APPLICATION MANAGEMENT - NEON THEME
+   ========================================== */
+
+.app .application-summary div,
+.app .application-card,
+.app .application-documents-section {
+  background: linear-gradient(145deg, #151d2e, #101625) !important;
+  color: #edf3ff !important;
+  border: 1px solid rgba(0, 225, 255, 0.24) !important;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
+}
+
+.app .application-summary span,
+.app .application-card p,
+.app .application-description p {
+  color: #b8c5d9 !important;
+}
+
+.app .application-summary strong,
+.app .application-card h3,
+.app .application-card h4,
+.app .application-documents-heading {
+  color: #13d9ff !important;
+}
+
+.app .application-filter-row select {
+  background: #101625 !important;
+  color: #f2f5ff !important;
+  border: 1px solid rgba(0, 225, 255, 0.35) !important;
+}
+
+/* ==========================================
+   ADMIN BOOTH MANAGEMENT - NEON THEME
+   ========================================== */
+
+.app .booth-stat-card,
+.app .booth-form-card,
+.app .booth-table-card,
+.app .booth-floor-card,
+.app .booth-floor-details {
+  background: linear-gradient(145deg, #151d2e, #101625) !important;
+  color: #edf3ff !important;
+  border: 1px solid rgba(0, 225, 255, 0.25) !important;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
+}
+
+.app .booth-stat-card span,
+.app .booth-floor-heading p,
+.app .booth-floor-expo-selector label {
+  color: #aebbd0 !important;
+}
+
+.app .booth-stat-card strong,
+.app .booth-floor-heading h3,
+.app .booth-floor-details-heading h4 {
+  color: #13d9ff !important;
+}
+
+.app .booth-field input,
+.app .booth-field select,
+.app .booth-toolbar input,
+.app .booth-toolbar select,
+.app .booth-floor-expo-selector select {
+  background: #101625 !important;
+  color: #f2f5ff !important;
+  border-color: rgba(0, 225, 255, 0.3) !important;
+}
+
+.app .booth-floor-title {
+  background: #1a2033 !important;
+  color: #13d9ff !important;
+  border-left-color: #ff3cac !important;
+}
+
+.app .booth-unpositioned-selected {
+  background: rgba(255, 60, 172, 0.12) !important;
+  border-color: #ff3cac !important;
+  box-shadow: 0 0 12px rgba(255, 60, 172, 0.15);
+}
+
+.app .booth-floor-details-heading {
+  border-bottom-color: rgba(0, 225, 255, 0.2) !important;
+}
+
+.app .application-card,
+.app .application-summary div,
+.app .booth-stat-card,
+.app .booth-form-card,
+.app .booth-table-card,
+.app .booth-floor-card,
+.app .booth-floor-details {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app .application-card:hover,
+.app .booth-stat-card:hover,
+.app .booth-table-card:hover,
+.app .booth-floor-card:hover {
+  border-color: rgba(255, 60, 172, 0.55) !important;
+  box-shadow: 0 0 16px rgba(0, 225, 255, 0.1);
+}

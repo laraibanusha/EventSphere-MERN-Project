@@ -1,0 +1,231 @@
+.registration-management {
+  padding: 24px;
+  color: #edf3ff;
+}
+
+.registration-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.registration-heading h2 {
+  margin: 0 0 6px;
+  color: #00e5ff;
+  font-size: 25px;
+}
+
+.registration-heading p {
+  margin: 0;
+  color: #aab6cc;
+}
+
+.registration-heading button {
+  border: 1px solid #00e5ff;
+  border-radius: 8px;
+  padding: 10px 18px;
+  background: linear-gradient(110deg, #ed168d, #792bdb, #00bfe8);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.registration-heading button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+}
+
+.registration-heading button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.registration-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.registration-stat-card,
+.registration-card {
+  background: linear-gradient(145deg, #151b2a, #10131f);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 12px;
+  padding: 18px;
+  transition: 0.25s ease;
+}
+
+.registration-stat-card:hover,
+.registration-card:hover {
+  transform: translateY(-3px);
+  border-color: #ed168d;
+  box-shadow: 0 0 18px rgba(237, 22, 141, 0.14);
+}
+
+.registration-stat-card span {
+  display: block;
+  color: #aab6cc;
+  margin-bottom: 8px;
+}
+
+.registration-stat-card strong {
+  color: #00e5ff;
+  font-size: 27px;
+}
+
+.registration-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.registration-filters input,
+.registration-filters select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #344158;
+  border-radius: 8px;
+  outline: none;
+  background: #111725;
+  color: #f3f6ff;
+  color-scheme: dark;
+  transition: 0.2s ease;
+}
+
+.registration-filters input::placeholder {
+  color: #8996ad;
+}
+
+.registration-filters input:focus,
+.registration-filters select:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
+}
+
+.registration-filters select option {
+  background: #111725;
+  color: #f3f6ff;
+}
+
+.registration-list {
+  display: grid;
+  gap: 14px;
+}
+
+.registration-card-top,
+.registration-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.registration-card h3 {
+  margin: 0 0 7px;
+  color: #ff4eae;
+  font-size: 18px;
+}
+
+.registration-card-top p,
+.registration-card-bottom span {
+  margin: 0;
+  color: #aab6cc;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.registration-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.registration-status.active {
+  color: #70f5d0;
+  background: rgba(40, 210, 155, 0.12);
+  border: 1px solid rgba(40, 210, 155, 0.35);
+}
+
+.registration-status.cancelled {
+  color: #ff9eae;
+  background: rgba(255, 75, 115, 0.12);
+  border: 1px solid rgba(255, 75, 115, 0.35);
+}
+
+.registration-expo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 18px 0;
+  padding: 14px;
+  background: rgba(0, 229, 255, 0.045);
+  border: 1px solid rgba(0, 229, 255, 0.12);
+  border-radius: 8px;
+}
+
+.registration-expo strong {
+  color: #00e5ff;
+}
+
+.registration-expo span {
+  color: #aab6cc;
+  font-size: 13px;
+}
+
+.registration-card-bottom {
+  align-items: center;
+  border-top: 1px solid #293247;
+  padding-top: 13px;
+}
+
+.registration-empty {
+  color: #aab6cc;
+  text-align: center;
+  padding: 28px 12px;
+  background: #111725;
+  border: 1px solid #293247;
+  border-radius: 10px;
+}
+
+.registration-message {
+  padding: 11px 14px;
+  border-radius: 8px;
+  margin: 0 0 16px;
+}
+
+.registration-message.error {
+  background: #40202e;
+  color: #ffb6ca;
+  border: 1px solid #79334f;
+}
+
+@media (max-width: 700px) {
+  .registration-management {
+    padding: 16px;
+  }
+
+  .registration-heading,
+  .registration-card-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .registration-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-filters {
+    grid-template-columns: 1fr;
+  }
+}

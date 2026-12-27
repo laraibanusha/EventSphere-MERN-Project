@@ -1,0 +1,374 @@
+
+.support-management {
+  width: 100%;
+  color: #222;
+}
+
+.support-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.support-header h2 {
+  margin: 0 0 7px;
+}
+
+.support-header p {
+  margin: 0;
+  color: #777;
+}
+
+.support-refresh-btn,
+.support-view-btn,
+.support-save-btn,
+.support-cancel-btn {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.support-refresh-btn,
+.support-view-btn {
+  background: #222;
+  color: white;
+}
+
+.support-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.support-stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 9px;
+  border: 1px solid #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.support-stat-card span {
+  color: #777;
+  font-size: 14px;
+}
+
+.support-stat-card strong {
+  font-size: 26px;
+}
+
+.support-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.support-filters input,
+.support-filters select,
+.support-reply-form select,
+.support-reply-form textarea {
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.support-filters input {
+  flex: 1;
+  min-width: 0;
+}
+
+.support-filters select {
+  min-width: 170px;
+}
+
+.support-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border-radius: 9px;
+  border: 1px solid #e5e5e5;
+}
+
+.support-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.support-table th,
+.support-table td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.support-table th {
+  background: #f7f7f7;
+}
+
+.support-table td small {
+  display: block;
+  color: #777;
+  margin-top: 4px;
+}
+
+.support-status {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eee;
+}
+
+.status-pending {
+  background: #fff1cf;
+  color: #805900;
+}
+
+.status-in-progress {
+  background: #dcecff;
+  color: #14549a;
+}
+
+.status-resolved {
+  background: #dff5e5;
+  color: #176b32;
+}
+
+.status-rejected {
+  background: #ffe0e0;
+  color: #a32121;
+}
+
+.support-message {
+  padding: 25px;
+  text-align: center;
+  background: white;
+  border-radius: 8px;
+}
+
+.support-alert {
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.support-error {
+  background: #ffe4e4;
+  color: #a32121;
+}
+
+.support-success {
+  background: #e0f5e5;
+  color: #176b32;
+}
+
+.support-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.support-modal {
+  background: white;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.support-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.support-modal-header h3 {
+  margin: 0;
+}
+
+.support-close-btn {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.support-ticket-details p {
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.support-message-box {
+  margin-top: 15px;
+  padding: 14px;
+  background: #f6f6f6;
+  border-radius: 7px;
+}
+
+.support-message-box p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.support-reply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.support-reply-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.support-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.support-cancel-btn {
+  background: #eee;
+  color: #222;
+}
+
+.support-save-btn {
+  background: #222;
+  color: white;
+}
+
+.support-save-btn:disabled,
+.support-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .support-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .support-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .support-filters {
+    flex-direction: column;
+  }
+
+  .support-filters select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .support-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .support-modal {
+    padding: 16px;
+  }
+
+  .support-modal-actions {
+    flex-direction: column;
+  }
+
+  .support-modal-actions button {
+    width: 100%;
+  }
+}
+
+/* SUPPORT TICKET MANAGEMENT - NEON THEME */
+.app .support-stat-card,
+.app .support-table-wrapper,
+.app .support-modal,
+.app .support-message,
+.app .support-ticket-details {
+  background: linear-gradient(145deg, #111827, #0b1120);
+  color: #e8edff;
+  border: 1px solid rgba(0, 225, 255, .25);
+  box-shadow: 0 0 15px rgba(0, 225, 255, .07);
+  transition: .25s ease;
+}
+.app .support-stat-card:hover,
+.app .support-table-wrapper:hover {
+  border-color: rgba(255, 45, 149, .55);
+  box-shadow: 0 0 18px rgba(255, 45, 149, .12);
+}
+.app .support-stat-card span,
+.app .support-stat-card strong,
+.app .support-modal,
+.app .support-modal h2,
+.app .support-modal p,
+.app .support-table td {
+  color: #e8edff;
+}
+.app .support-filters input,
+.app .support-filters select,
+.app .support-reply-form select,
+.app .support-reply-form textarea {
+  background: #101625;
+  color: #f2f5ff;
+  border-color: rgba(0, 225, 255, .3);
+}
+.app .support-table th {
+  background: #192438;
+  color: #13d9ff;
+}
+.app .support-table th,
+.app .support-table td {
+  border-color: rgba(0, 225, 255, .13);
+}
+.app .support-view-btn,
+.app .support-save-btn {
+  background: #13d9ff;
+  color: #07111d;
+}
+.app .support-cancel-btn {
+  background: #252d40;
+  color: #f2f5ff;
+}
+.app .support-view-btn:hover,
+.app .support-save-btn:hover,
+.app .support-cancel-btn:hover {
+  background: #ff2d95;
+  color: white;
+  box-shadow: 0 0 12px rgba(255, 45, 149, .2);
+}
+.app .support-error {
+  background: #401b30;
+  color: #ff8fbd;
+}
+.app .support-success {
+  background: #12372f;
+  color: #72e6b0;
+}
+.app .support-modal .support-ticket-details {
+  background: #192438;
+}
