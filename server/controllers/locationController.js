@@ -3,7 +3,6 @@ const mongoose = require("mongoose");
 const Location = require("../models/Location");
 const Expo = require("../models/Expo");
 
-// Create Location
 const createLocation = async (req, res) => {
   try {
     const {
@@ -57,7 +56,6 @@ const createLocation = async (req, res) => {
   }
 };
 
-// Get All Locations
 const getAllLocations = async (req, res) => {
   try {
     const filter = {};
@@ -88,7 +86,6 @@ const getAllLocations = async (req, res) => {
   }
 };
 
-// Update Location
 const updateLocation = async (req, res) => {
   try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
@@ -133,7 +130,6 @@ const updateLocation = async (req, res) => {
   }
 };
 
-// Delete Location
 const deleteLocation = async (req, res) => {
   try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {

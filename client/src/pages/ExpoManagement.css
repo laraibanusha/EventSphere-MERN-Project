@@ -283,7 +283,7 @@
   }
 }
 
-/* ADMIN NEON POLISH */
+
 .app .expo-form-card,
 .app .expo-table-card {
   background: linear-gradient(145deg, #111827, #0b1120);
@@ -338,7 +338,7 @@
   box-shadow: 0 0 12px rgba(0, 225, 255, .2);
 }
 
-/* Compact Expo Management Typography */
+
 .app .expo-field label { font-size: 13px; }
 .app .expo-field input,
 .app .expo-field textarea,
@@ -351,3 +351,44 @@
 .app .expo-secondary-button,
 .app .expo-edit-button,
 .app .expo-delete-button { font-size: 13px; }
+
+
+
+.app .expo-heading p,
+.app .expo-table-heading span,
+.app .expo-table td small,
+.app .expo-empty {
+  color: #aebbd0;
+}
+
+.app .expo-field input,
+.app .expo-field textarea,
+.app .expo-field select,
+.app .expo-toolbar input,
+.app .expo-toolbar select {
+  background: #101827;
+  color: #edf3ff;
+  border-color: rgba(0, 225, 255, 0.25);
+}
+
+.app .expo-field input::placeholder,
+.app .expo-field textarea::placeholder,
+.app .expo-toolbar input::placeholder {
+  color: #8493aa;
+}
+
+.app .expo-table th {
+  color: #13d9ff;
+  background: #192438;
+}
+
+.app .expo-secondary-button,
+.app .expo-close-button {
+  background: #252d40;
+  color: #f2f5ff;
+}
+
+.app .expo-edit-button {
+  background: #13d9ff;
+  color: #07111d;
+}

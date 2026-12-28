@@ -2,14 +2,10 @@ const mongoose = require("mongoose");
 const Booth = require("../models/Booth");
 const Expo = require("../models/Expo");
 
-// ======================================
-// VALIDATE FLOOR POSITION
-// ======================================
 
 const validateFloorPosition = (body) => {
   const { floorRow, floorColumn } = body;
 
-  // Floor position is optional
   if (
     floorRow === undefined &&
     floorColumn === undefined
@@ -20,7 +16,6 @@ const validateFloorPosition = (body) => {
     };
   }
 
-  // Both null values remove the floor position
   if (
     floorRow === null &&
     floorColumn === null
@@ -34,7 +29,6 @@ const validateFloorPosition = (body) => {
     };
   }
 
-  // Both values must be provided together
   if (
     floorRow === undefined ||
     floorColumn === undefined ||
@@ -48,7 +42,6 @@ const validateFloorPosition = (body) => {
     };
   }
 
-  // Validate row
   if (
     !Number.isInteger(floorRow) ||
     floorRow < 1 ||
@@ -61,7 +54,6 @@ const validateFloorPosition = (body) => {
     };
   }
 
-  // Validate column
   if (
     !Number.isInteger(floorColumn) ||
     floorColumn < 1 ||
@@ -83,9 +75,6 @@ const validateFloorPosition = (body) => {
   };
 };
 
-// ======================================
-// DUPLICATE BOOTH ERROR HANDLER
-// ======================================
 
 const getDuplicateBoothMessage = (error) => {
   if (
@@ -101,9 +90,6 @@ const getDuplicateBoothMessage = (error) => {
   return "This booth number already exists in this Expo";
 };
 
-// ======================================
-// CREATE BOOTH
-// ======================================
 
 const createBooth = async (req, res) => {
   try {
@@ -147,7 +133,6 @@ const createBooth = async (req, res) => {
       });
     }
 
-    // Check whether floor position is already occupied
     if (
       floorPosition.values.floorRow != null &&
       floorPosition.values.floorColumn != null
@@ -192,9 +177,6 @@ const createBooth = async (req, res) => {
   }
 };
 
-// ======================================
-// GET ALL BOOTHS
-// ======================================
 
 const getAllBooths = async (req, res) => {
   try {
@@ -224,9 +206,6 @@ if (expo && !mongoose.Types.ObjectId.isValid(expo)) {
   }
 };
 
-// ======================================
-// UPDATE BOOTH
-// ======================================
 
 const updateBooth = async (req, res) => {
   try {
@@ -251,7 +230,6 @@ if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
       });
     }
 
-    // Check position conflict with another booth
     if (
       floorPosition.values.floorRow != null &&
       floorPosition.values.floorColumn != null
@@ -271,7 +249,6 @@ if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
       }
     }
 
-    // Existing editable fields
     const allowedFields = [
       "boothNumber",
       "size",
@@ -285,7 +262,6 @@ if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
       }
     });
 
-    // Update floor plan position if provided
     if (floorPosition.values.floorRow !== undefined) {
       booth.floorRow = floorPosition.values.floorRow;
     }
@@ -314,9 +290,6 @@ if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
   }
 };
 
-// ======================================
-// DELETE BOOTH
-// ======================================
 
 const deleteBooth = async (req, res) => {
   try {

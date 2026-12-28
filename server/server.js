@@ -31,7 +31,6 @@ app.use(express.json());
 
 connectDB();
 
-// Authentication Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);
@@ -57,7 +56,6 @@ app.get("/", (req, res) => {
   res.send("EventSphere Management API is Running!");
 });
 
-// Server
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {

@@ -19,7 +19,6 @@ const sessionBookmarkSchema = new mongoose.Schema(
   }
 );
 
-// Prevent duplicate session bookmarks
 sessionBookmarkSchema.index(
   { attendee: 1, session: 1 },
   { unique: true }

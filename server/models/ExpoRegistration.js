@@ -25,7 +25,6 @@ const expoRegistrationSchema = new mongoose.Schema(
   }
 );
 
-// Prevent duplicate registrations for the same Expo
 expoRegistrationSchema.index(
   { attendee: 1, expo: 1 },
   { unique: true }

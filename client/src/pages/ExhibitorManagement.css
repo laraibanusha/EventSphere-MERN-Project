@@ -274,7 +274,7 @@
   }
 }
 
-/* EXHIBITOR MANAGEMENT - NEON THEME */
+
 .app .exhibitor-stat-card,
 .app .exhibitor-table-wrapper,
 .app .exhibitor-message,
@@ -327,4 +327,36 @@
   background: #ff2d95;
   color: white;
   box-shadow: 0 0 12px rgba(255, 45, 149, .25);
+}
+
+
+.app .exhibitor-heading h2 {
+  color: #13d9ff;
+}
+
+.app .exhibitor-heading p {
+  color: #aebbd0;
+}
+
+.app .exhibitor-toolbar input {
+  background: #101625;
+  color: #f2f5ff;
+  border-color: rgba(0, 225, 255, 0.25);
+  color-scheme: dark;
+}
+
+.app .exhibitor-toolbar input::placeholder {
+  color: #8493aa;
+}
+
+.app .exhibitor-message {
+  color: #aebbd0;
+}
+
+.app .exhibitor-modal-header {
+  border-bottom-color: rgba(0, 225, 255, 0.2);
+}
+
+.app .exhibitor-detail-content hr {
+  border-top-color: rgba(0, 225, 255, 0.2);
 }

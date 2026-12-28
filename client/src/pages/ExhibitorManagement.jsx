@@ -10,7 +10,6 @@ function ExhibitorManagement() {
   const [search, setSearch] = useState("");
   const [selectedExhibitor, setSelectedExhibitor] = useState(null);
 
-  // Load All Exhibitors
   const loadExhibitors = async () => {
     setLoading(true);
     setError("");
@@ -29,7 +28,6 @@ function ExhibitorManagement() {
     loadExhibitors();
   }, []);
 
-  // Search Exhibitors
   const filteredExhibitors = exhibitors.filter((exhibitor) => {
     const companyName = exhibitor.profile?.companyName || "";
     const name = exhibitor.name || "";
@@ -167,7 +165,7 @@ function ExhibitorManagement() {
         </div>
       )}
 
-      {/* Exhibitor Details Modal */}
+
       {selectedExhibitor && (
         <div
           className="exhibitor-modal-overlay"

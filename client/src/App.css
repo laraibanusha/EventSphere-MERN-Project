@@ -466,7 +466,7 @@ body {
   }
 }
 
-/* EventSphere Neon Exhibition Background */
+
 .login-container {
   background:
     linear-gradient(rgba(3, 4, 12, 0.48), rgba(3, 4, 12, 0.62)),
@@ -476,17 +476,14 @@ body {
 
 
 
-/* ==========================================
-   EVENTSPHERE ADMIN - NEON DASHBOARD THEME
-   Black + Neon Pink + Electric Cyan
-   ========================================== */
+
 
 .app {
   background: #070912;
   color: #edf3ff;
 }
 
-/* Sidebar */
+
 .app .sidebar {
   background: linear-gradient(180deg, #0b0e19, #090b13);
   border-right: 1px solid rgba(0, 225, 255, 0.22);
@@ -520,7 +517,7 @@ body {
   transform: translateX(3px);
 }
 
-/* Main area and header */
+
 .app .main-content {
   background:
     radial-gradient(ellipse at 85% 5%, rgba(0, 225, 255, 0.055), transparent 35%),
@@ -561,7 +558,7 @@ body {
   color: #9aa8bf;
 }
 
-/* Statistics cards */
+
 .app .stat-card {
   position: relative;
   overflow: hidden;
@@ -591,7 +588,7 @@ body {
   color: #f5f7ff;
 }
 
-/* Live data charts */
+
 .app .charts-grid {
   gap: 22px;
 }
@@ -633,7 +630,7 @@ body {
   min-width: 0;
 }
 
-/* Activity section */
+
 .app .activity-section {
   background: linear-gradient(145deg, #151a29, #0d111d);
   border: 1px solid rgba(0, 225, 255, 0.2);
@@ -661,7 +658,7 @@ body {
   color: #8795ad;
 }
 
-/* Header buttons */
+
 .app .refresh-button,
 .app .logout-button {
   transition: all 0.22s ease;
@@ -673,7 +670,7 @@ body {
   box-shadow: 0 0 16px rgba(0, 225, 255, 0.2);
 }
 
-/* Error and keyboard focus */
+
 .app .error-message {
   color: #ff8da9;
 }
@@ -684,7 +681,7 @@ body {
   outline-offset: 3px;
 }
 
-/* Responsive polish */
+
 @media (max-width: 600px) {
   .app .sidebar {
     border-right: none;
@@ -707,9 +704,7 @@ body {
 }
 
 
-/* ==========================================
-   ADMIN SHARED NEON FORM CONTROLS
-   ========================================== */
+
 
 .app input,
 .app select,
@@ -766,16 +761,14 @@ body {
   accent-color: #13d9ff;
 }
 
-/* Shared admin card hover polish */
+
 .app .dashboard-content > div,
 .app .dashboard-content > section {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 
-/* ==========================================
-   ADMIN APPLICATION MANAGEMENT - NEON THEME
-   ========================================== */
+
 
 .app .application-summary div,
 .app .application-card,
@@ -805,9 +798,7 @@ body {
   border: 1px solid rgba(0, 225, 255, 0.35) !important;
 }
 
-/* ==========================================
-   ADMIN BOOTH MANAGEMENT - NEON THEME
-   ========================================== */
+
 
 .app .booth-stat-card,
 .app .booth-form-card,

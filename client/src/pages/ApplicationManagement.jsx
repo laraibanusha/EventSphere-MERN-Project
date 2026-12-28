@@ -261,7 +261,7 @@ function ApplicationManagement() {
         </button>
       </div>
 
-      {/* APPLICATION SUMMARY */}
+
 
       <div className="application-summary">
         <div>
@@ -310,7 +310,7 @@ function ApplicationManagement() {
         </div>
       </div>
 
-      {/* ALERT MESSAGES */}
+
 
       {error && (
         <div
@@ -330,7 +330,7 @@ function ApplicationManagement() {
         </div>
       )}
 
-      {/* APPLICATION FILTER */}
+
 
       <div className="application-filter-row">
         <label htmlFor="application-status-filter">
@@ -360,7 +360,7 @@ function ApplicationManagement() {
         </select>
       </div>
 
-      {/* APPLICATION LIST */}
+
 
       {filteredApplications.length === 0 ? (
         <div className="application-empty">
@@ -391,7 +391,7 @@ function ApplicationManagement() {
                 className="application-card"
                 key={id}
               >
-                {/* APPLICATION HEADER */}
+
 
                 <div className="application-card-top">
                   <div>
@@ -418,7 +418,7 @@ function ApplicationManagement() {
                   </span>
                 </div>
 
-                {/* APPLICATION DETAILS */}
+
 
                 <div className="application-details-grid">
                   <div>
@@ -458,7 +458,7 @@ function ApplicationManagement() {
                   </div>
                 </div>
 
-                {/* APPLICATION DESCRIPTION */}
+
 
                 <div className="application-description">
                   <h4>Application Description</h4>
@@ -469,7 +469,7 @@ function ApplicationManagement() {
                   </p>
                 </div>
 
-                {/* SUPPORTING DOCUMENTS */}
+
 
                 <div className="application-documents-section">
                   <div className="application-documents-heading">
@@ -577,7 +577,7 @@ function ApplicationManagement() {
                   )}
                 </div>
 
-                {/* PREVIOUS ADMIN REMARKS */}
+
 
                 {application.adminRemarks && (
                   <div className="application-remarks-existing">
@@ -589,7 +589,7 @@ function ApplicationManagement() {
                   </div>
                 )}
 
-                {/* APPLICATION REVIEW ACTIONS */}
+
 
                 {status === "pending" ? (
                   <div className="application-review-actions">

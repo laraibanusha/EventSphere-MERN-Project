@@ -228,7 +228,6 @@ const getAllExhibitors = async (req, res) => {
   }
 };
 
-// Validate MongoDB ObjectId
 const isValidObjectId = (value) => {
   return (
     typeof value === "string" &&
@@ -265,7 +264,6 @@ const buildAttendeeDirectory = async ({
   limit = 24,
   includeProducts = false
 }) => {
-  // Only published Expos are visible in the directory
   const expoFilter = {
     status: "published"
   };
@@ -481,7 +479,6 @@ const buildAttendeeDirectory = async ({
     });
   }
 
-  // Match active products with their respective exhibitor
   const productsByExhibitor = new Map();
 
   for (const product of products) {
@@ -588,7 +585,6 @@ const getAttendeeExhibitorDirectory = async (req, res) => {
       limit = "24"
     } = req.query;
 
-    // Reject invalid query parameter types
     if (
       typeof search !== "string" ||
       typeof industry !== "string" ||
@@ -605,7 +601,6 @@ const getAttendeeExhibitorDirectory = async (req, res) => {
     const industryValue = industry.trim();
     const expoId = expo.trim();
 
-    // Limit search text length
     if (
       searchValue.length > 100 ||
       industryValue.length > 100
@@ -616,14 +611,12 @@ const getAttendeeExhibitorDirectory = async (req, res) => {
       });
     }
 
-    // Validate Expo ID
     if (expoId && !isValidObjectId(expoId)) {
       return res.status(400).json({
         message: "Invalid Expo ID"
       });
     }
 
-    // Validate pagination
     const pageNumber = Number(page);
     const limitNumber = Number(limit);
 
@@ -683,14 +676,12 @@ const getAttendeeExhibitorDetails = async (req, res) => {
     const { id } = req.params;
     const { expo = "" } = req.query;
 
-    // Validate exhibitor profile ID
     if (!isValidObjectId(id)) {
       return res.status(400).json({
         message: "Invalid Exhibitor Profile ID"
       });
     }
 
-    // Validate optional Expo filter
     if (typeof expo !== "string") {
       return res.status(400).json({
         message: "Invalid Expo ID"

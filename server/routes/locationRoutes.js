@@ -11,7 +11,6 @@ const {
 
 const { protect, authorizeRoles } = require("../middleware/authMiddleware");
 
-// Admin Only
 router.use(protect, authorizeRoles("admin"));
 
 router.post("/", createLocation);

@@ -41,7 +41,6 @@ function ScheduleManagement() {
   const [editingId, setEditingId] = useState(null);
   const [formData, setFormData] = useState(initialForm);
 
-  // Load All Data
   const loadData = async () => {
     setLoading(true);
     setError("");
@@ -70,7 +69,6 @@ function ScheduleManagement() {
     loadData();
   }, []);
 
-  // Handle Form Input
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -83,12 +81,10 @@ function ScheduleManagement() {
     }));
   };
 
-  // Selected Expo
   const selectedExpo = expos.find(
     (expo) => expo._id === formData.expo
   );
 
-  // Filter Sessions and Speakers by Expo
   const filteredSessions = sessions.filter(
     (session) =>
       (session.expo?._id || session.expo) === formData.expo
@@ -99,7 +95,6 @@ function ScheduleManagement() {
       (speaker.expo?._id || speaker.expo) === formData.expo
   );
 
-  // Open Create Form
   const openCreateForm = () => {
     setEditingId(null);
     setFormData({
@@ -111,7 +106,6 @@ function ScheduleManagement() {
     setShowForm(true);
   };
 
-  // Open Edit Form
   const openEditForm = (schedule) => {
     setEditingId(schedule._id);
 
@@ -135,7 +129,6 @@ function ScheduleManagement() {
     setShowForm(true);
   };
 
-  // Submit Schedule
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -177,7 +170,6 @@ function ScheduleManagement() {
     }
   };
 
-  // Delete Schedule
   const handleDelete = async (id) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this schedule?"
@@ -197,7 +189,6 @@ function ScheduleManagement() {
     }
   };
 
-  // Search and Filter
   const filteredSchedules = schedules.filter((schedule) => {
     const searchText = search.toLowerCase();
 
@@ -217,7 +208,6 @@ function ScheduleManagement() {
     return matchesSearch && matchesExpo;
   });
 
-  // Statistics
   const totalSchedules = schedules.length;
 
   const assignedSessions = schedules.filter(
@@ -246,7 +236,7 @@ function ScheduleManagement() {
   return (
     <div className="schedule-management">
 
-      {/* Header */}
+
       <div className="schedule-header">
         <div>
           <h2>Schedule Management</h2>
@@ -262,11 +252,11 @@ function ScheduleManagement() {
         </button>
       </div>
 
-      {/* Messages */}
+
       {error && <div className="schedule-error">{error}</div>}
       {success && <div className="schedule-success">{success}</div>}
 
-      {/* Statistics */}
+
       <div className="schedule-stats">
         <div className="schedule-stat-card">
           <h3>Total Schedules</h3>
@@ -289,7 +279,7 @@ function ScheduleManagement() {
         </div>
       </div>
 
-      {/* Filters */}
+
       <div className="schedule-filters">
         <input
           type="text"
@@ -312,7 +302,7 @@ function ScheduleManagement() {
         </select>
       </div>
 
-      {/* Schedule Table */}
+
       <div className="schedule-table-container">
         {loading ? (
           <p className="schedule-loading">Loading schedules...</p>
@@ -402,7 +392,7 @@ function ScheduleManagement() {
         )}
       </div>
 
-      {/* Create / Edit Modal */}
+
       {showForm && (
         <div className="schedule-modal-overlay">
           <div className="schedule-modal">
@@ -424,7 +414,7 @@ function ScheduleManagement() {
             <form onSubmit={handleSubmit}>
               <div className="schedule-form-grid">
 
-                {/* Expo */}
+
                 <div className="schedule-form-group">
                   <label>Expo *</label>
 
@@ -445,7 +435,7 @@ function ScheduleManagement() {
                   </select>
                 </div>
 
-                {/* Session */}
+
                 <div className="schedule-form-group">
                   <label>Session (Optional)</label>
 
@@ -464,7 +454,7 @@ function ScheduleManagement() {
                   </select>
                 </div>
 
-                {/* Speaker */}
+
                 <div className="schedule-form-group">
                   <label>Speaker (Optional)</label>
 
@@ -483,7 +473,7 @@ function ScheduleManagement() {
                   </select>
                 </div>
 
-                {/* Title */}
+
                 <div className="schedule-form-group">
                   <label>Schedule Title *</label>
 
@@ -497,7 +487,7 @@ function ScheduleManagement() {
                   />
                 </div>
 
-                {/* Type */}
+
                 <div className="schedule-form-group">
                   <label>Schedule Type</label>
 
@@ -514,7 +504,7 @@ function ScheduleManagement() {
                   </select>
                 </div>
 
-                {/* Date */}
+
                 <div className="schedule-form-group">
                   <label>Date *</label>
 
@@ -539,7 +529,7 @@ function ScheduleManagement() {
                   />
                 </div>
 
-                {/* Start Time */}
+
                 <div className="schedule-form-group">
                   <label>Start Time *</label>
 
@@ -552,7 +542,7 @@ function ScheduleManagement() {
                   />
                 </div>
 
-                {/* End Time */}
+
                 <div className="schedule-form-group">
                   <label>End Time *</label>
 
@@ -565,7 +555,7 @@ function ScheduleManagement() {
                   />
                 </div>
 
-                {/* Location */}
+
                 <div className="schedule-form-group">
                   <label>Location *</label>
 
@@ -579,7 +569,7 @@ function ScheduleManagement() {
                   />
                 </div>
 
-                {/* Description */}
+
                 <div className="schedule-form-group schedule-full-width">
                   <label>Description</label>
 

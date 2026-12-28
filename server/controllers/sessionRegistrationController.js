@@ -5,9 +5,6 @@ const Expo = require("../models/Expo");
 const Schedule = require("../models/Schedule");
 const Speaker = require("../models/Speaker");
 
-// ======================================
-// GET AVAILABLE SESSIONS
-// ======================================
 
 const getAvailableSessions = async (req, res) => {
   try {
@@ -32,15 +29,11 @@ const getAvailableSessions = async (req, res) => {
   }
 };
 
-// ======================================
-// GET ATTENDEE SESSIONS AND WORKSHOPS
-// ======================================
 
 const getAttendeeSessions = async (req, res) => {
   try {
     const { expo } = req.query;
 
-    // Validate optional Expo filter
     if (
       expo !== undefined &&
       (
@@ -53,7 +46,6 @@ const getAttendeeSessions = async (req, res) => {
       });
     }
 
-    // Only include published Expos
     const expoFilter = {
       status: "published"
     };
@@ -74,7 +66,6 @@ const getAttendeeSessions = async (req, res) => {
 
     const expoIds = publishedExpos.map((item) => item._id);
 
-    // Fetch scheduled sessions, including full sessions
     const sessions = await Session.find({
       expo: { $in: expoIds },
       status: "scheduled"
@@ -99,7 +90,6 @@ const getAttendeeSessions = async (req, res) => {
       schedules,
       speakers
     ] = await Promise.all([
-      // Current attendee's registration status
       SessionRegistration.find({
         attendee: req.user._id,
         session: { $in: sessionIds }
@@ -107,7 +97,6 @@ const getAttendeeSessions = async (req, res) => {
         .select("_id session status")
         .lean(),
 
-      // Schedule information, activity type and location
       Schedule.find({
         expo: { $in: expoIds },
         session: { $in: sessionIds }
@@ -126,7 +115,6 @@ const getAttendeeSessions = async (req, res) => {
         })
         .lean(),
 
-      // Speakers directly assigned to sessions
       Speaker.find({
         expo: { $in: expoIds },
         session: { $in: sessionIds }
@@ -138,7 +126,6 @@ const getAttendeeSessions = async (req, res) => {
         .lean()
     ]);
 
-    // Map registrations to their sessions
     const registrationMap = new Map(
       registrations.map((registration) => [
         String(registration.session),
@@ -146,7 +133,6 @@ const getAttendeeSessions = async (req, res) => {
       ])
     );
 
-    // Group schedules by session
     const scheduleMap = new Map();
 
     schedules.forEach((schedule) => {
@@ -159,7 +145,6 @@ const getAttendeeSessions = async (req, res) => {
       scheduleMap.get(sessionId).push(schedule);
     });
 
-    // Group directly assigned speakers by session
     const speakerMap = new Map();
 
     speakers.forEach((speaker) => {
@@ -172,7 +157,6 @@ const getAttendeeSessions = async (req, res) => {
       speakerMap.get(sessionId).push(speaker);
     });
 
-    // Format session information for the attendee frontend
     const attendeeSessions = sessions
       .filter((session) => session.expo)
       .map((session) => {
@@ -196,7 +180,6 @@ const getAttendeeSessions = async (req, res) => {
             String(speaker.expo) === sessionExpoId
         );
 
-        // Detect workshops from linked schedule activities
         const workshopSchedule = linkedSchedules.find(
           (schedule) =>
             String(schedule.type).toLowerCase() === "workshop"
@@ -206,7 +189,6 @@ const getAttendeeSessions = async (req, res) => {
           ? "workshop"
           : "session";
 
-        // Avoid duplicate speakers
         const uniqueSpeakers = new Map();
 
         directSpeakers.forEach((speaker) => {
@@ -245,7 +227,6 @@ const getAttendeeSessions = async (req, res) => {
           uniqueSpeakers.values()
         );
 
-        // Get session location from linked schedule
         const locationSchedule = linkedSchedules.find(
           (schedule) =>
             typeof schedule.location === "string" &&
@@ -319,7 +300,6 @@ const getAttendeeSessions = async (req, res) => {
         };
       });
 
-    // Session summary statistics
     const totalAvailableSessions = attendeeSessions.filter(
       (session) => !session.isFull
     ).length;
@@ -352,9 +332,6 @@ const getAttendeeSessions = async (req, res) => {
   }
 };
 
-// ======================================
-// REGISTER FOR SESSION
-// ======================================
 
 const registerForSession = async (req, res) => {
   try {
@@ -489,9 +466,6 @@ const registerForSession = async (req, res) => {
   }
 };
 
-// ======================================
-// GET MY SESSION REGISTRATIONS
-// ======================================
 
 const getMySessionRegistrations = async (req, res) => {
   try {
@@ -520,9 +494,6 @@ const getMySessionRegistrations = async (req, res) => {
   }
 };
 
-// ======================================
-// CANCEL SESSION REGISTRATION
-// ======================================
 
 const cancelSessionRegistration = async (req, res) => {
   try {

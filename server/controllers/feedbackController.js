@@ -3,7 +3,6 @@ const mongoose = require("mongoose");
 const Feedback = require("../models/Feedback");
 const Expo = require("../models/Expo");
 
-// Submit Feedback
 const createFeedback = async (req, res) => {
   try {
     const { expoId, rating, comment } = req.body;
@@ -67,7 +66,6 @@ const createFeedback = async (req, res) => {
   }
 };
 
-// Get My Feedback
 const getMyFeedback = async (req, res) => {
   try {
     const feedback = await Feedback.find({
@@ -88,7 +86,6 @@ const getMyFeedback = async (req, res) => {
   }
 };
 
-// Delete My Feedback
 const deleteFeedback = async (req, res) => {
   try {
     const { id } = req.params;
@@ -121,7 +118,6 @@ const deleteFeedback = async (req, res) => {
 };
 
 
-// Admin: Get All Feedback
 const getAllFeedback = async (req, res) => {
   try {
     const { expoId } = req.query;
@@ -162,7 +158,6 @@ const getAllFeedback = async (req, res) => {
   }
 };
 
-// Admin: Delete Feedback
 const adminDeleteFeedback = async (req, res) => {
   try {
     const { id } = req.params;

@@ -19,7 +19,6 @@ const bookmarkSchema = new mongoose.Schema(
   }
 );
 
-// Prevent duplicate bookmarks
 bookmarkSchema.index(
   { attendee: 1, expo: 1 },
   { unique: true }

@@ -38,9 +38,6 @@ const boothSchema = new mongoose.Schema(
       default: null
     },
 
-    // ======================================
-    // INTERACTIVE FLOOR PLAN POSITION
-    // ======================================
 
     floorRow: {
       type: Number,
@@ -85,7 +82,6 @@ boothSchema.pre("validate", function () {
   }
 });
 
-// Same booth number cannot be repeated in one Expo
 boothSchema.index(
   { expo: 1, boothNumber: 1 },
   { unique: true }
@@ -106,7 +102,6 @@ boothSchema.index(
     }
   }
 );
-// Prevent one exhibitor from reserving multiple booths in the same Expo
 boothSchema.index(
   { expo: 1, exhibitor: 1 },
   {

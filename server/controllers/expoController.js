@@ -1,7 +1,6 @@
 
 const Expo = require("../models/Expo");
 const mongoose = require("mongoose");
-// Create New Expo
 const createExpo = async (req, res) => {
   try {
     const {
@@ -56,7 +55,6 @@ const createExpo = async (req, res) => {
   }
 };
 
-// Get All Expos (Admin)
 const getAllExpos = async (req, res) => {
   try {
     const expos = await Expo.find()
@@ -76,7 +74,6 @@ const getAllExpos = async (req, res) => {
   }
 };
 
-// Get Published Expos (Public)
 const getPublishedExpos = async (req, res) => {
   try {
     const expos = await Expo.find({
@@ -96,7 +93,6 @@ const getPublishedExpos = async (req, res) => {
   }
 };
 
-// Update Expo
 const updateExpo = async (req, res) => {
   try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
@@ -143,7 +139,6 @@ const updateExpo = async (req, res) => {
   }
 };
 
-// Delete Expo
 const deleteExpo = async (req, res) => {
   try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {

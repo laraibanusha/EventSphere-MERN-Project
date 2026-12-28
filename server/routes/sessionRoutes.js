@@ -14,10 +14,8 @@ const {
   authorizeRoles
 } = require("../middleware/authMiddleware");
 
-// All routes are restricted to Admin
 router.use(protect, authorizeRoles("admin"));
 
-// Session CRUD Routes
 router.post("/", createSession);
 router.get("/", getAllSessions);
 router.put("/:id", updateSession);

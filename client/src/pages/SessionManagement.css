@@ -355,7 +355,7 @@
   }
 }
 
-/* SESSION MANAGEMENT - NEON THEME */
+
 .app .session-stat-card,
 .app .session-message,
 .app .session-table-wrapper,
@@ -421,4 +421,49 @@
 .app .session-alert.success {
   background: #12372f;
   color: #72e6b0;
+}
+
+
+.app .session-header h2 {
+  color: #13d9ff;
+}
+
+.app .session-header p,
+.app .session-table td small,
+.app .session-message {
+  color: #aebbd0;
+}
+
+.app .session-table td strong {
+  color: #f2f5ff;
+}
+
+.app .session-modal-header h2 {
+  color: #13d9ff;
+}
+
+.app .session-modal-header button {
+  color: #aebbd0;
+}
+
+.app .session-modal form input,
+.app .session-modal form select,
+.app .session-modal form textarea {
+  background: #101625;
+  color: #f2f5ff;
+  border-color: rgba(0, 225, 255, 0.3);
+  color-scheme: dark;
+}
+
+.app .session-modal form input::placeholder,
+.app .session-modal form textarea::placeholder {
+  color: #8493aa;
+}
+
+.app .session-modal form label {
+  color: #e8edff;
+}
+
+.app .session-filters input::placeholder {
+  color: #8493aa;
 }

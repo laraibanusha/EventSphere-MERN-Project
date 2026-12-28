@@ -7,9 +7,6 @@ const ExhibitorApplication = require(
   "../models/ExhibitorApplication"
 );
 
-// ======================================
-// GET AVAILABLE BOOTHS
-// ======================================
 
 const getAvailableBooths = async (req, res) => {
   try {
@@ -44,9 +41,6 @@ const getAvailableBooths = async (req, res) => {
   }
 };
 
-// ======================================
-// GET INTERACTIVE BOOTH FLOOR PLAN
-// ======================================
 
 const getBoothFloorPlan = async (req, res) => {
   try {
@@ -64,8 +58,6 @@ const getBoothFloorPlan = async (req, res) => {
       });
     }
 
-    // Only exhibitors with approved applications
-    // can access the floor plan for this Expo
 
     const approvedApplication =
       await ExhibitorApplication.findOne({
@@ -81,7 +73,6 @@ const getBoothFloorPlan = async (req, res) => {
       });
     }
 
-    // Fetch Expo information
 
     const expoDetails = await Expo.findById(expo)
       .select("title venue location startDate endDate")
@@ -93,7 +84,6 @@ const getBoothFloorPlan = async (req, res) => {
       });
     }
 
-    // Fetch all booths, including booked and reserved booths
 
     const expoBooths = await Booth.find({
       expo
@@ -110,7 +100,6 @@ const getBoothFloorPlan = async (req, res) => {
 
     const currentExhibitorId = String(req.user._id);
 
-    // Check whether exhibitor already has a booth
 
     const hasExistingReservation = expoBooths.some(
       (booth) =>
@@ -118,8 +107,6 @@ const getBoothFloorPlan = async (req, res) => {
         ["reserved", "booked"].includes(booth.status)
     );
 
-    // Return limited booth information to exhibitors.
-    // Other exhibitors' private details are not included.
 
     const booths = expoBooths.map((booth) => {
       const isMyBooth =
@@ -161,7 +148,6 @@ const getBoothFloorPlan = async (req, res) => {
       };
     });
 
-    // Floor plan statistics
 
     const availableBooths = booths.filter(
       (booth) => booth.status === "available"
@@ -202,9 +188,6 @@ const getBoothFloorPlan = async (req, res) => {
   }
 };
 
-// ======================================
-// RESERVE A BOOTH
-// ======================================
 
 const reserveBooth = async (req, res) => {
   try {
@@ -230,7 +213,6 @@ const reserveBooth = async (req, res) => {
       });
     }
 
-    // Check approved application
 
     const approvedApplication =
       await ExhibitorApplication.findOne({
@@ -246,7 +228,6 @@ const reserveBooth = async (req, res) => {
       });
     }
 
-    // Prevent multiple booth reservations in the same Expo
 
     const existingReservation = await Booth.findOne({
       expo: booth.expo,
@@ -261,7 +242,6 @@ const reserveBooth = async (req, res) => {
       });
     }
 
-    // Atomically reserve only if booth is still available
 
     const reservedBooth = await Booth.findOneAndUpdate(
       {
@@ -293,7 +273,6 @@ const reserveBooth = async (req, res) => {
     });
 
   } catch (error) {
-    // Handle duplicate reservation index violation
 
     if (error.code === 11000) {
       return res.status(409).json({
@@ -311,9 +290,6 @@ const reserveBooth = async (req, res) => {
   }
 };
 
-// ======================================
-// GET MY RESERVED BOOTHS
-// ======================================
 
 const getMyBooths = async (req, res) => {
   try {

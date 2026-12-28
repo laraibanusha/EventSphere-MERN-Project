@@ -85,9 +85,6 @@ const menuItems = [
   { id: "booths", label: "Booth Reservation", icon: "▦" }
 ];
 
-// ======================================
-// HELPER FUNCTIONS
-// ======================================
 
 function formatDate(date) {
   if (!date) return "Not available";
@@ -202,7 +199,6 @@ function validateDocumentSelection(files, maximum = MAX_DOCUMENTS) {
   return "";
 }
 
-// Floor Plan Helper Functions
 
 function hasFloorPosition(booth) {
   return (
@@ -243,9 +239,6 @@ function formatFloorPosition(booth) {
     : "Not Positioned";
 }
 
-// ======================================
-// REUSABLE COMPONENTS
-// ======================================
 
 function SectionHeading({
   eyebrow,
@@ -296,9 +289,6 @@ function EmptyState({ children }) {
   );
 }
 
-// ======================================
-// DOCUMENT FILE SELECTOR
-// ======================================
 
 function DocumentPicker({
   id,
@@ -392,9 +382,6 @@ function DocumentPicker({
   );
 }
 
-// ======================================
-// APPLICATION DOCUMENT MANAGEMENT
-// ======================================
 
 function ApplicationDocuments({
   application,
@@ -561,9 +548,6 @@ function ApplicationDocuments({
   );
 }
 
-// ======================================
-// NEW INTERACTIVE BOOTH FLOOR PLAN
-// ======================================
 
 function ExhibitorFloorPlan({
   expoId,
@@ -650,7 +634,7 @@ function ExhibitorFloorPlan({
             )}
           </div>
 
-          {/* FLOOR PLAN STATISTICS */}
+
 
           <div className="exhibitor-floor-stats">
             {floorStats.map((stat) => (
@@ -661,7 +645,7 @@ function ExhibitorFloorPlan({
             ))}
           </div>
 
-          {/* STATUS LEGEND */}
+
 
           <div className="exhibitor-floor-legend">
             {legend.map((item) => (
@@ -672,7 +656,7 @@ function ExhibitorFloorPlan({
             ))}
           </div>
 
-          {/* POSITIONED BOOTHS */}
+
 
           {positionedBooths.length === 0 ? (
             <EmptyState>
@@ -738,7 +722,7 @@ function ExhibitorFloorPlan({
             </div>
           )}
 
-          {/* UNPOSITIONED BOOTHS */}
+
 
           {unpositionedBooths.length > 0 && (
             <div className="exhibitor-floor-unpositioned">
@@ -778,7 +762,7 @@ function ExhibitorFloorPlan({
             </div>
           )}
 
-          {/* SELECTED BOOTH DETAILS */}
+
 
           {selectedBooth && (
             <div className="exhibitor-floor-details">
@@ -862,9 +846,6 @@ function ExhibitorFloorPlan({
   );
 }
 
-// ======================================
-// EXHIBITOR PORTAL
-// ======================================
 
 function ExhibitorPortal() {
   const [user, setUser] = useState(() => {
@@ -887,13 +868,11 @@ function ExhibitorPortal() {
     password: ""
   });
 
-  // Company Profile States
 
   const [profile, setProfile] = useState(null);
   const [profileForm, setProfileForm] = useState(emptyProfile);
   const [editingProfile, setEditingProfile] = useState(false);
 
-  // Expo Application States
 
   const [expos, setExpos] = useState([]);
   const [applications, setApplications] = useState([]);
@@ -901,45 +880,38 @@ function ExhibitorPortal() {
   const [applicationDescription, setApplicationDescription] =
     useState("");
 
-  // Application Document States
 
   const [applicationFiles, setApplicationFiles] = useState([]);
   const [documentLoading, setDocumentLoading] = useState(false);
 
-  // Booth Reservation States
 
   const [availableBooths, setAvailableBooths] = useState([]);
   const [myBooths, setMyBooths] = useState([]);
   const [selectedBoothExpo, setSelectedBoothExpo] = useState("");
   const [boothLoading, setBoothLoading] = useState(false);
 
-  // Interactive Floor Plan States
 
   const [floorPlan, setFloorPlan] = useState(null);
   const [floorPlanError, setFloorPlanError] = useState("");
   const boothRequestRef = useRef(0);
 
-  // Products & Services States
 
   const [products, setProducts] = useState([]);
   const [productForm, setProductForm] = useState(emptyProduct);
   const [editingProductId, setEditingProductId] = useState(null);
   const [productLoading, setProductLoading] = useState(false);
 
-  // Staff Management States
 
   const [staff, setStaff] = useState([]);
   const [staffForm, setStaffForm] = useState(emptyStaff);
   const [editingStaffId, setEditingStaffId] = useState(null);
   const [staffLoading, setStaffLoading] = useState(false);
 
-  // Support Ticket States
 
   const [supportTickets, setSupportTickets] = useState([]);
   const [supportForm, setSupportForm] = useState(emptySupportTicket);
   const [supportLoading, setSupportLoading] = useState(false);
 
-  // General States
 
   const [loading, setLoading] = useState(false);
   const [pageLoading, setPageLoading] = useState(false);
@@ -962,9 +934,6 @@ function ExhibitorPortal() {
       String(product.status).toLowerCase() === "active"
   );
 
-  // ======================================
-  // MENU NAVIGATION
-  // ======================================
 
   const handleMenuChange = (section) => {
     setActiveSection(section);
@@ -981,9 +950,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // LOAD PRODUCTS & SERVICES
-  // ======================================
 
   const loadProducts = async () => {
     const token = localStorage.getItem("exhibitorToken");
@@ -1013,9 +979,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // LOAD STAFF
-  // ======================================
 
   const loadStaff = async () => {
     try {
@@ -1027,9 +990,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // LOAD SUPPORT TICKETS
-  // ======================================
 
   const loadSupportTickets = async () => {
     try {
@@ -1043,9 +1003,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // LOAD BOOTHS AND INTERACTIVE FLOOR PLAN
-  // ======================================
 
   const loadBoothData = async (expoId) => {
     const requestId = ++boothRequestRef.current;
@@ -1076,7 +1033,6 @@ function ExhibitorPortal() {
 
       if (!isCurrentRequest()) return;
 
-      // Available Booth Cards
 
       if (availableResult.status === "fulfilled") {
         setAvailableBooths(
@@ -1090,7 +1046,6 @@ function ExhibitorPortal() {
         );
       }
 
-      // My Reserved Booths
 
       if (myResult.status === "fulfilled") {
         setMyBooths(
@@ -1103,7 +1058,6 @@ function ExhibitorPortal() {
         );
       }
 
-      // Interactive Floor Plan
 
       if (floorResult.status === "fulfilled") {
         setFloorPlan(floorResult.value);
@@ -1140,9 +1094,6 @@ function ExhibitorPortal() {
     await loadBoothData(selectedBoothExpo);
   };
 
-  // ======================================
-  // LOAD APPLICATION LIST
-  // ======================================
 
   const loadApplicationList = async () => {
     const result = await getMyExhibitorApplications();
@@ -1157,9 +1108,6 @@ function ExhibitorPortal() {
     return loadedApplications;
   };
 
-  // ======================================
-  // REFRESH APPLICATIONS
-  // ======================================
 
   const refreshApplications = async () => {
     setDocumentLoading(true);
@@ -1201,9 +1149,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // LOAD EXHIBITOR DASHBOARD
-  // ======================================
 
   const loadPortal = async () => {
     setPageLoading(true);
@@ -1300,9 +1245,6 @@ function ExhibitorPortal() {
     }
   }, []);
 
-  // ======================================
-  // AUTHENTICATION INPUT
-  // ======================================
 
   const handleAuthChange = (e) => {
     const { name, value } = e.target;
@@ -1313,9 +1255,6 @@ function ExhibitorPortal() {
     }));
   };
 
-  // ======================================
-  // LOGIN / SIGNUP
-  // ======================================
 
   const handleAuthSubmit = async (e) => {
     e.preventDefault();
@@ -1363,9 +1302,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // COMPANY PROFILE
-  // ======================================
 
   const handleProfileChange = (e) => {
     const { name, value } = e.target;
@@ -1426,9 +1362,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // EXPO APPLICATION
-  // ======================================
 
   const hasAppliedForExpo = (expoId) => {
     return applications.some(
@@ -1509,9 +1442,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // UPLOAD APPLICATION DOCUMENTS
-  // ======================================
 
   const handleUploadDocuments = async (
     application,
@@ -1585,9 +1515,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // DOWNLOAD APPLICATION DOCUMENT
-  // ======================================
 
   const handleDownloadDocument = async (
     application,
@@ -1625,9 +1552,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // DELETE APPLICATION DOCUMENT
-  // ======================================
 
   const handleDeleteDocument = async (
     application,
@@ -1692,9 +1616,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // RESERVE BOOTH
-  // ======================================
 
   const handleReserveBooth = async (booth) => {
     if (boothLoading || documentLoading) return;
@@ -1771,7 +1692,6 @@ function ExhibitorPortal() {
       if (localStorage.getItem("exhibitorToken") === token) {
         setError(err.message || "Unable to reserve booth.");
 
-        // Refresh availability if the reservation fails.
         await loadBoothData(selectedBoothExpo);
       }
     } finally {
@@ -1781,9 +1701,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // PRODUCTS & SERVICES FORM
-  // ======================================
 
   const handleProductChange = (e) => {
     const { name, value } = e.target;
@@ -1799,9 +1716,6 @@ function ExhibitorPortal() {
     setEditingProductId(null);
   };
 
-  // ======================================
-  // ADD / UPDATE PRODUCT
-  // ======================================
 
   const handleProductSubmit = async (e) => {
     e.preventDefault();
@@ -1874,9 +1788,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // EDIT PRODUCT
-  // ======================================
 
   const handleEditProduct = (product) => {
     setProductForm({
@@ -1905,9 +1816,6 @@ function ExhibitorPortal() {
     }, 100);
   };
 
-  // ======================================
-  // CHANGE PRODUCT STATUS
-  // ======================================
 
   const handleProductStatus = async (product) => {
     const nextStatus =
@@ -1946,9 +1854,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // DELETE PRODUCT
-  // ======================================
 
   const handleDeleteProduct = async (product) => {
     const confirmed = window.confirm(
@@ -1982,9 +1887,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // STAFF FORM
-  // ======================================
 
   const handleStaffChange = (e) => {
     const { name, value } = e.target;
@@ -2000,9 +1902,6 @@ function ExhibitorPortal() {
     setEditingStaffId(null);
   };
 
-  // ======================================
-  // ADD / UPDATE STAFF
-  // ======================================
 
   const handleStaffSubmit = async (e) => {
     e.preventDefault();
@@ -2051,9 +1950,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // EDIT STAFF
-  // ======================================
 
   const handleEditStaff = (staffMember) => {
     setStaffForm({
@@ -2081,9 +1977,6 @@ function ExhibitorPortal() {
     }, 100);
   };
 
-  // ======================================
-  // DELETE STAFF
-  // ======================================
 
   const handleDeleteStaff = async (staffMember) => {
     const confirmed = window.confirm(
@@ -2117,9 +2010,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // SUPPORT TICKETS
-  // ======================================
 
   const handleSupportChange = (e) => {
     const { name, value } = e.target;
@@ -2178,9 +2068,6 @@ function ExhibitorPortal() {
     }
   };
 
-  // ======================================
-  // LOGOUT
-  // ======================================
 
   const handleLogout = () => {
     exhibitorLogout();
@@ -2234,9 +2121,6 @@ function ExhibitorPortal() {
     setError("");
   };
 
-  // ======================================
-  // DASHBOARD STATISTICS
-  // ======================================
 
   const dashboardStats = [
     {
@@ -2288,9 +2172,6 @@ function ExhibitorPortal() {
       (item) => item.id === activeSection
     )?.label || "Dashboard";
 
-  // ======================================
-  // LOGIN / SIGNUP SCREEN
-  // ======================================
 
   if (!localStorage.getItem("exhibitorToken")) {
     return (
@@ -2404,15 +2285,12 @@ function ExhibitorPortal() {
     );
   }
 
-  // ======================================
-  // EXHIBITOR DASHBOARD
-  // ======================================
 
   return (
     <div className="exhibitor-dashboard">
       <div className="exhibitor-layout">
 
-        {/* SIDEBAR */}
+
 
         <aside className="exhibitor-sidebar">
           <div className="exhibitor-sidebar-heading">
@@ -2490,11 +2368,11 @@ function ExhibitorPortal() {
           </div>
         </aside>
 
-        {/* MAIN WORKSPACE */}
+
 
         <div className="exhibitor-workspace">
 
-          {/* HEADER */}
+
 
           <header className="exhibitor-header">
             <div>
@@ -2546,7 +2424,7 @@ function ExhibitorPortal() {
             ) : (
               <>
 
-                {/* DASHBOARD OVERVIEW */}
+
 
                 {activeSection === "overview" && (
                   <>
@@ -2644,7 +2522,7 @@ function ExhibitorPortal() {
                   </>
                 )}
 
-                {/* COMPANY PROFILE */}
+
 
                 {activeSection === "profile" && (
                   <section className="exhibitor-section">
@@ -2820,7 +2698,7 @@ function ExhibitorPortal() {
                   </section>
                 )}
 
-                {/* EXPLORE EXPOS */}
+
 
                 {activeSection === "expos" && (
                   <>
@@ -2960,7 +2838,7 @@ function ExhibitorPortal() {
                           )}
                         </section>
 
-                        {/* EXPO APPLICATION FORM */}
+
 
                         <section
                           className="exhibitor-section"
@@ -3024,7 +2902,7 @@ function ExhibitorPortal() {
                               />
                             </div>
 
-                            {/* SUPPORTING DOCUMENTS */}
+
 
                             <DocumentPicker
                               id="application-documents"
@@ -3059,7 +2937,7 @@ function ExhibitorPortal() {
                   </>
                 )}
 
-                {/* MY APPLICATIONS */}
+
 
                 {activeSection === "applications" && (
                   <section className="exhibitor-section">
@@ -3135,7 +3013,7 @@ function ExhibitorPortal() {
                   </section>
                 )}
 
-                {/* PRODUCTS & SERVICES */}
+
 
                 {activeSection === "products" && (
                   <>
@@ -3279,7 +3157,7 @@ function ExhibitorPortal() {
                       </form>
                     </section>
 
-                    {/* PRODUCTS LIST */}
+
 
                     <section className="exhibitor-section">
                       <SectionHeading
@@ -3408,7 +3286,7 @@ function ExhibitorPortal() {
                   </>
                 )}
 
-                {/* STAFF MANAGEMENT */}
+
 
                 {activeSection === "staff" && (
                   <section className="exhibitor-section">
@@ -3602,7 +3480,7 @@ function ExhibitorPortal() {
                   </section>
                 )}
 
-                {/* SUPPORT TICKETS */}
+
 
                 {activeSection === "support" && (
                   <section className="exhibitor-section">
@@ -3785,7 +3663,7 @@ function ExhibitorPortal() {
                             </select>
                           </div>
 
-                          {/* INTERACTIVE BOOTH FLOOR PLAN */}
+
 
                           <ExhibitorFloorPlan
                             key={selectedBoothExpo}
@@ -3797,7 +3675,7 @@ function ExhibitorPortal() {
                             onReserve={handleReserveBooth}
                           />
 
-                          {/* EXISTING AVAILABLE BOOTHS */}
+
 
                           <SectionHeading
                             className="booth-subheading"
@@ -3901,7 +3779,7 @@ function ExhibitorPortal() {
                       )}
                     </section>
 
-                    {/* MY RESERVED BOOTHS */}
+
 
                     <section className="exhibitor-section">
                       <SectionHeading

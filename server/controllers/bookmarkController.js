@@ -5,11 +5,7 @@ const Expo = require("../models/Expo");
 const Session = require("../models/Session");
 const SessionBookmark = require("../models/SessionBookmark");
 
-// ======================================
-// EXPO BOOKMARKS
-// ======================================
 
-// Add Expo Bookmark
 const addBookmark = async (req, res) => {
   try {
     const { expoId } = req.body;
@@ -63,7 +59,6 @@ const addBookmark = async (req, res) => {
   }
 };
 
-// Get My Expo Bookmarks
 const getMyBookmarks = async (req, res) => {
   try {
     const bookmarks = await Bookmark.find({
@@ -88,7 +83,6 @@ const getMyBookmarks = async (req, res) => {
   }
 };
 
-// Remove Expo Bookmark
 const removeBookmark = async (req, res) => {
   try {
     const { id } = req.params;
@@ -121,11 +115,7 @@ const removeBookmark = async (req, res) => {
   }
 };
 
-// ======================================
-// SESSION & WORKSHOP BOOKMARKS
-// ======================================
 
-// Add Session Bookmark
 const addSessionBookmark = async (req, res) => {
   try {
     const { sessionId } = req.body;
@@ -198,7 +188,6 @@ const addSessionBookmark = async (req, res) => {
   }
 };
 
-// Get My Session Bookmarks
 const getMySessionBookmarks = async (req, res) => {
   try {
     const bookmarks = await SessionBookmark.find({
@@ -239,7 +228,6 @@ const getMySessionBookmarks = async (req, res) => {
   }
 };
 
-// Remove Session Bookmark
 const removeSessionBookmark = async (req, res) => {
   try {
     const { id } = req.params;

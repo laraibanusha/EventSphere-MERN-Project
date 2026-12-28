@@ -5,7 +5,6 @@ const Expo = require("../models/Expo");
 const Session = require("../models/Session");
 const Speaker = require("../models/Speaker");
 
-// Create Schedule (Admin)
 const createSchedule = async (req, res) => {
   try {
     const {
@@ -126,7 +125,6 @@ const createSchedule = async (req, res) => {
   }
 };
 
-// Get All Schedules (Admin)
 const getAllSchedules = async (req, res) => {
   try {
     const filter = {};
@@ -159,7 +157,6 @@ const getAllSchedules = async (req, res) => {
   }
 };
 
-// Get Published Expos (Attendee)
 const getPublishedExpos = async (req, res) => {
   try {
     const expos = await Expo.find({
@@ -180,7 +177,6 @@ const getPublishedExpos = async (req, res) => {
   }
 };
 
-// Get Selected Expo Schedule (Attendee)
 const getAttendeeSchedules = async (req, res) => {
   try {
     const { expo } = req.query;
@@ -230,7 +226,6 @@ const getAttendeeSchedules = async (req, res) => {
   }
 };
 
-// Update Schedule (Admin)
 const updateSchedule = async (req, res) => {
   try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
@@ -363,7 +358,6 @@ const updateSchedule = async (req, res) => {
   }
 };
 
-// Delete Schedule (Admin)
 const deleteSchedule = async (req, res) => {
   try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {

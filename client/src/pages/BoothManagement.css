@@ -3,9 +3,7 @@
   padding: 5px;
 }
 
-/* ======================================
-   BOOTH HEADING
-====================================== */
+
 
 .booth-heading {
   display: flex;
@@ -26,9 +24,7 @@
   font-size: 14px;
 }
 
-/* ======================================
-   BUTTONS
-====================================== */
+
 
 .booth-primary-button,
 .booth-secondary-button,
@@ -69,9 +65,7 @@
   cursor: not-allowed;
 }
 
-/* ======================================
-   ALERT MESSAGES
-====================================== */
+
 
 .booth-alert {
   padding: 13px 16px;
@@ -90,9 +84,7 @@
   background: #e2f7e9;
 }
 
-/* ======================================
-   BOOTH STATISTICS
-====================================== */
+
 
 .booth-stats-grid {
   display: grid;
@@ -121,9 +113,7 @@
   color: #202534;
 }
 
-/* ======================================
-   BOOTH FORM AND TABLE CARDS
-====================================== */
+
 
 .booth-form-card,
 .booth-table-card {
@@ -162,9 +152,7 @@
   cursor: pointer;
 }
 
-/* ======================================
-   BOOTH FORM FIELDS
-====================================== */
+
 
 .booth-form-grid {
   display: grid;
@@ -223,9 +211,7 @@
   margin-top: 22px;
 }
 
-/* ======================================
-   FLOOR POSITION FORM
-====================================== */
+
 
 .booth-position-form {
   margin-top: 24px;
@@ -267,9 +253,7 @@
   margin: 16px 0 0;
 }
 
-/* ======================================
-   INTERACTIVE BOOTH FLOOR PLAN
-====================================== */
+
 
 .booth-floor-card {
   width: 100%;
@@ -356,9 +340,7 @@
   margin: 7px 0 0;
 }
 
-/* ======================================
-   FLOOR PLAN STATISTICS
-====================================== */
+
 
 .booth-floor-summary {
   display: grid;
@@ -387,9 +369,7 @@
   color: #202534;
 }
 
-/* ======================================
-   FLOOR PLAN COLOR LEGEND
-====================================== */
+
 
 .booth-floor-legend {
   display: flex;
@@ -431,9 +411,7 @@
   border-color: #df8b8b;
 }
 
-/* ======================================
-   INTERACTIVE FLOOR GRID
-====================================== */
+
 
 .booth-floor-scroll {
   width: 100%;
@@ -470,9 +448,7 @@
   white-space: nowrap;
 }
 
-/* ======================================
-   FLOOR PLAN BOOTH TILES
-====================================== */
+
 
 .booth-floor-tile {
   width: 100%;
@@ -546,9 +522,7 @@
   outline-offset: 2px;
 }
 
-/* ======================================
-   FLOOR PLAN EMPTY STATES
-====================================== */
+
 
 .booth-floor-empty {
   padding: 25px 15px;
@@ -571,9 +545,7 @@
   margin: 0;
 }
 
-/* ======================================
-   UNPOSITIONED BOOTHS
-====================================== */
+
 
 .booth-unpositioned-section {
   margin-top: 25px;
@@ -658,9 +630,7 @@
   outline-offset: 2px;
 }
 
-/* ======================================
-   SELECTED BOOTH DETAILS
-====================================== */
+
 
 .booth-floor-details {
   padding: 20px;
@@ -727,9 +697,7 @@
   border-top: 1px solid #e9edf2;
 }
 
-/* ======================================
-   BOOTH SEARCH AND FILTERS
-====================================== */
+
 
 .booth-toolbar {
   display: grid;
@@ -743,9 +711,7 @@
   font-size: 13px;
 }
 
-/* ======================================
-   BOOTH TABLE
-====================================== */
+
 
 .booth-table-wrapper {
   width: 100%;
@@ -784,9 +750,7 @@
   text-transform: capitalize;
 }
 
-/* ======================================
-   FLOOR POSITION BADGES
-====================================== */
+
 
 .booth-position-badge {
   display: inline-block;
@@ -806,9 +770,7 @@
   border-color: #e2e8f0;
 }
 
-/* ======================================
-   BOOTH STATUS
-====================================== */
+
 
 .booth-status-cell {
   display: flex;
@@ -850,9 +812,7 @@
   color: #a52c2c;
 }
 
-/* ======================================
-   BOOTH TABLE ACTIONS
-====================================== */
+
 
 .booth-row-actions {
   display: flex;
@@ -877,9 +837,7 @@
   color: #777;
 }
 
-/* ======================================
-   RESPONSIVE LAYOUT
-====================================== */
+
 
 @media (max-width: 900px) {
   .booth-stats-grid {
@@ -973,7 +931,7 @@
     grid-template-columns: 1fr;
   }
 }
-/* BOOTH MANAGEMENT - NEON THEME */
+
 .app .booth-stat-card,
 .app .booth-form-card,
 .app .booth-table-card,
@@ -1045,4 +1003,49 @@
 .app .booth-delete-button:hover {
   filter: brightness(1.2);
   box-shadow: 0 0 12px rgba(0, 225, 255, .2);
+}
+
+
+
+.app .booth-floor-summary > div {
+  background: #182235;
+  border: 1px solid rgba(0, 225, 255, 0.18);
+}
+
+.app .booth-floor-summary span,
+.app .booth-floor-details-grid span {
+  color: #aebbd0;
+}
+
+.app .booth-floor-summary strong,
+.app .booth-floor-details-grid strong,
+.app .booth-unpositioned-heading h4,
+.app .booth-unpositioned-item strong {
+  color: #f2f5ff;
+}
+
+.app .booth-unpositioned-heading p {
+  color: #aebbd0;
+}
+
+.app .booth-unpositioned-count {
+  background: #192438;
+  color: #13d9ff;
+  border: 1px solid rgba(0, 225, 255, 0.2);
+}
+
+.app .booth-unpositioned-item {
+  background: #101827;
+  color: #e8edff;
+  border-color: rgba(0, 225, 255, 0.2);
+}
+
+.app .booth-unpositioned-selected {
+  background: #202a3c;
+  border-color: #d4af37;
+}
+
+.app .booth-floor-scroll {
+  background: #080e1c;
+  border-color: rgba(0, 225, 255, 0.2);
 }

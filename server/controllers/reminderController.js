@@ -5,11 +5,7 @@ const Expo = require("../models/Expo");
 const Session = require("../models/Session");
 const SessionReminder = require("../models/SessionReminder");
 
-// ======================================
-// EXPO REMINDERS
-// ======================================
 
-// Create Expo Reminder
 const createReminder = async (req, res) => {
   try {
     const { expoId, reminderDate, message } = req.body;
@@ -67,7 +63,6 @@ const createReminder = async (req, res) => {
   }
 };
 
-// Get My Expo Reminders
 const getMyReminders = async (req, res) => {
   try {
     const reminders = await Reminder.find({
@@ -89,7 +84,6 @@ const getMyReminders = async (req, res) => {
   }
 };
 
-// Update Expo Reminder
 const updateReminder = async (req, res) => {
   try {
     const { id } = req.params;
@@ -164,7 +158,6 @@ const updateReminder = async (req, res) => {
   }
 };
 
-// Delete Expo Reminder
 const deleteReminder = async (req, res) => {
   try {
     const { id } = req.params;
@@ -197,12 +190,7 @@ const deleteReminder = async (req, res) => {
   }
 };
 
-// ======================================
-// SESSION REMINDER HELPERS
-// ======================================
 
-// Convert Session Date and Start Time into
-// an actual Date using Pakistan Standard Time
 const getSessionStartDate = (session) => {
   if (!session || !session.date || !session.startTime) {
     return null;
@@ -228,7 +216,6 @@ const getSessionStartDate = (session) => {
   const minutes = Number(match[2]);
   const period = match[3]?.toUpperCase();
 
-  // Handle 12-hour time format
   if (period) {
     if (hours < 1 || hours > 12) {
       return null;
@@ -242,7 +229,6 @@ const getSessionStartDate = (session) => {
       hours += 12;
     }
   } else {
-    // Handle 24-hour time format
     if (hours < 0 || hours > 23) {
       return null;
     }
@@ -264,7 +250,6 @@ const getSessionStartDate = (session) => {
   return startDate;
 };
 
-// Validate Session Reminder Date
 const validateSessionReminderDate = (
   reminderDate,
   session
@@ -304,7 +289,6 @@ const validateSessionReminderDate = (
   return { date };
 };
 
-// Validate Optional Reminder Message
 const validateSessionReminderMessage = (message) => {
   if (message === undefined) {
     return null;
@@ -321,11 +305,7 @@ const validateSessionReminderMessage = (message) => {
   return null;
 };
 
-// ======================================
-// SESSION & WORKSHOP REMINDERS
-// ======================================
 
-// Create Session Reminder
 const createSessionReminder = async (req, res) => {
   try {
     const {
@@ -409,7 +389,6 @@ const createSessionReminder = async (req, res) => {
   }
 };
 
-// Get My Session Reminders
 const getMySessionReminders = async (req, res) => {
   try {
     const reminders = await SessionReminder.find({
@@ -450,7 +429,6 @@ const getMySessionReminders = async (req, res) => {
   }
 };
 
-// Update Session Reminder
 const updateSessionReminder = async (req, res) => {
   try {
     const { id } = req.params;
@@ -484,7 +462,6 @@ const updateSessionReminder = async (req, res) => {
       });
     }
 
-    // Update reminder date
     if (reminderDate !== undefined) {
       const session = await Session.findById(
         reminder.session
@@ -525,7 +502,6 @@ const updateSessionReminder = async (req, res) => {
       reminder.reminderDate = validation.date;
     }
 
-    // Update reminder message
     if (message !== undefined) {
       const messageError =
         validateSessionReminderMessage(message);
@@ -540,7 +516,6 @@ const updateSessionReminder = async (req, res) => {
         message.trim() || "Your session is coming soon.";
     }
 
-    // Update reminder status
     if (status !== undefined) {
       const allowedStatuses = [
         "active",
@@ -571,7 +546,6 @@ const updateSessionReminder = async (req, res) => {
   }
 };
 
-// Delete Session Reminder
 const deleteSessionReminder = async (req, res) => {
   try {
     const { id } = req.params;

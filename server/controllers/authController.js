@@ -16,9 +16,6 @@ const generateToken = (user) => {
   );
 };
 
-// ======================================
-// REGISTER ATTENDEE
-// ======================================
 
 const registerUser = async (req, res) => {
   try {
@@ -81,9 +78,6 @@ const registerUser = async (req, res) => {
   }
 };
 
-// ======================================
-// REGISTER EXHIBITOR
-// ======================================
 
 const registerExhibitor = async (req, res) => {
   try {
@@ -131,8 +125,6 @@ const registerExhibitor = async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Role is controlled by the server.
-    // Users cannot register themselves as admin.
     const user = await User.create({
       name: name.trim(),
       email: normalizedEmail,
@@ -164,9 +156,6 @@ const registerExhibitor = async (req, res) => {
   }
 };
 
-// ======================================
-// LOGIN USER
-// ======================================
 
 const loginUser = async (req, res) => {
   try {
@@ -206,9 +195,6 @@ const loginUser = async (req, res) => {
   }
 };
 
-// ======================================
-// FORGOT PASSWORD
-// ======================================
 
 const forgotPassword = async (req, res) => {
   try {
@@ -311,9 +297,6 @@ const forgotPassword = async (req, res) => {
   }
 };
 
-// ======================================
-// RESET PASSWORD
-// ======================================
 
 const resetPassword = async (req, res) => {
   try {

@@ -16,11 +16,7 @@ const {
   authorizeRoles
 } = require("../middleware/authMiddleware");
 
-// ======================================
-// ATTENDEE ROUTES
-// ======================================
 
-// Get Published Expos
 router.get(
   "/attendee/expos",
   protect,
@@ -28,7 +24,6 @@ router.get(
   getPublishedExpos
 );
 
-// Get Selected Expo Schedule
 router.get(
   "/attendee",
   protect,
@@ -36,11 +31,7 @@ router.get(
   getAttendeeSchedules
 );
 
-// ======================================
-// EXHIBITOR ROUTES
-// ======================================
 
-// Get Published Expos for Exhibitors
 router.get(
   "/exhibitor/expos",
   protect,
@@ -48,9 +39,6 @@ router.get(
   getPublishedExpos
 );
 
-// ======================================
-// ADMIN ONLY ROUTES
-// ======================================
 
 router.use(protect, authorizeRoles("admin"));
 

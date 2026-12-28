@@ -205,7 +205,7 @@
   color: #15803d;
 }
 
-/* Modal */
+
 
 .schedule-modal-overlay {
   position: fixed;
@@ -369,7 +369,7 @@
   }
 }
 
-/* SCHEDULE MANAGEMENT - NEON THEME */
+
 .app .schedule-stat-card,
 .app .schedule-table-wrapper,
 .app .schedule-modal {
@@ -438,7 +438,7 @@
   color: #72e6b0;
 }
 
-/* FINAL SCHEDULE TABLE FIX */
+
 .app .schedule-table-container {
   background: linear-gradient(145deg, #111827, #0b1120);
   border: 1px solid rgba(0, 225, 255, .25);
@@ -460,11 +460,41 @@
   background: rgba(255, 45, 149, .08);
 }
 
-/* FINAL SPEAKER TABLE HOVER FIX */
+
 .app .speaker-table tbody tr:hover {
   background: rgba(255, 45, 149, .08);
 }
 .app .speaker-table tbody tr:hover td {
   background: transparent;
   color: #f2f5ff;
+}
+
+
+
+.app .schedule-header p {
+  color: #aebbd0;
+}
+
+.app .schedule-cancel-button {
+  background: #252d40;
+  color: #f2f5ff;
+  border-color: rgba(0, 225, 255, 0.25);
+}
+
+.app .schedule-form-group select:disabled {
+  background: #252d40;
+  color: #8493aa;
+  border-color: #344158;
+}
+
+.app .schedule-filters input::placeholder,
+.app .schedule-form-group input::placeholder,
+.app .schedule-form-group textarea::placeholder {
+  color: #8493aa;
+}
+
+.app .schedule-form-group input,
+.app .schedule-form-group select,
+.app .schedule-form-group textarea {
+  color-scheme: dark;
 }

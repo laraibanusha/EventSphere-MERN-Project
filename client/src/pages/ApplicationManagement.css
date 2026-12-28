@@ -572,7 +572,7 @@
     width: 100%;
   }
 }
-/* APPLICATION MANAGEMENT - NEON THEME */
+
 .app .application-summary div,
 .app .application-card,
 .app .application-description,
@@ -619,4 +619,55 @@
 }
 .app .application-empty-state {
   border: 1px dashed rgba(0, 225, 255, .35);
+}
+
+
+.app .application-documents-section,
+.app .application-documents-empty {
+  background: linear-gradient(145deg, #101827, #0b1120);
+  color: #e8edff;
+  border-color: rgba(0, 225, 255, .22);
+}
+
+.app .application-documents-heading h4,
+.app .application-documents-empty > span,
+.app .application-document-icon,
+.app .application-document-meta strong {
+  color: #e8edff;
+}
+
+.app .application-documents-heading p,
+.app .application-document-meta,
+.app .application-documents-empty p,
+.app .application-final-note,
+.app .application-summary span,
+.app .application-expo-name,
+.app .application-details-grid span,
+.app .application-details-grid strong,
+.app .application-description p {
+  color: #aebbd0;
+}
+
+.app .application-document-icon {
+  background: #192438;
+  border: 1px solid rgba(0, 225, 255, .2);
+}
+
+.app .application-document-icon.document-type-pdf {
+  background: #401b30;
+  color: #ff9cbd;
+}
+
+.app .application-document-icon.document-type-jpg,
+.app .application-document-icon.document-type-png {
+  background: #192d45;
+  color: #65dfff;
+}
+
+.app .application-document-card:hover {
+  background: linear-gradient(145deg, #172438, #101827);
+}
+
+.app .application-description {
+  background: #101827;
 }

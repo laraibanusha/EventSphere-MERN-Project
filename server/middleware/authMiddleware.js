@@ -1,7 +1,6 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
-// Protect Routes
 const protect = async (req, res, next) => {
   try {
     let token;

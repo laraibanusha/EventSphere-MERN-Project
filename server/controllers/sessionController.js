@@ -3,7 +3,6 @@ const mongoose = require("mongoose");
 const Session = require("../models/Session");
 const Expo = require("../models/Expo");
 
-// Create Session
 const createSession = async (req, res) => {
   try {
     const {
@@ -82,7 +81,6 @@ const createSession = async (req, res) => {
   }
 };
 
-// Get All Sessions
 const getAllSessions = async (req, res) => {
   try {
     const filter = {};
@@ -113,7 +111,6 @@ const getAllSessions = async (req, res) => {
   }
 };
 
-// Update Session
 const updateSession = async (req, res) => {
   try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
@@ -130,7 +127,6 @@ const updateSession = async (req, res) => {
       });
     }
 
-    // Determine the Expo to which this session should belong
     const targetExpoId = req.body.expo || session.expo;
 
     if (!mongoose.Types.ObjectId.isValid(targetExpoId)) {
@@ -147,7 +143,6 @@ const updateSession = async (req, res) => {
       });
     }
 
-    // Validate the session date against the selected Expo dates
     const targetDate =
       req.body.date !== undefined
         ? new Date(req.body.date)
@@ -168,7 +163,6 @@ const updateSession = async (req, res) => {
       });
     }
 
-    // Prevent capacity from becoming lower than existing registrations
     if (
       req.body.capacity !== undefined &&
       Number(req.body.capacity) < session.registeredCount
@@ -178,12 +172,10 @@ const updateSession = async (req, res) => {
       });
     }
 
-    // Update Expo reference
     if (req.body.expo !== undefined) {
       session.expo = targetExpoId;
     }
 
-    // Update only allowed fields
     const allowedFields = [
       "title",
       "description",
@@ -213,7 +205,6 @@ const updateSession = async (req, res) => {
   }
 };
 
-// Delete Session
 const deleteSession = async (req, res) => {
   try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {

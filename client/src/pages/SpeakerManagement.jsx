@@ -36,7 +36,6 @@ function SpeakerManagement() {
 
   const [formData, setFormData] = useState(emptyForm);
 
-  // Load Speakers, Expos and Sessions
   const loadData = async () => {
     try {
       setLoading(true);
@@ -79,7 +78,6 @@ function SpeakerManagement() {
     return sessionExpoId === formData.expo;
   });
 
-  // Open Create Form
   const openCreateForm = () => {
     setEditingId(null);
 
@@ -93,7 +91,6 @@ function SpeakerManagement() {
     setShowForm(true);
   };
 
-  // Open Edit Form
   const openEditForm = (speaker) => {
     setEditingId(speaker._id);
 
@@ -115,7 +112,6 @@ function SpeakerManagement() {
     setShowForm(true);
   };
 
-  // Submit Form
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -156,7 +152,6 @@ function SpeakerManagement() {
     }
   };
 
-  // Delete Speaker
   const handleDelete = async (id) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this speaker?"
@@ -177,7 +172,6 @@ function SpeakerManagement() {
     }
   };
 
-  // Search and Filter
   const filteredSpeakers = speakers.filter((speaker) => {
     const searchText = search.toLowerCase();
 
@@ -200,7 +194,7 @@ function SpeakerManagement() {
   return (
     <div className="speaker-management">
 
-      {/* Header */}
+
       <div className="speaker-header">
         <div>
           <h2>Speaker Management</h2>
@@ -216,7 +210,7 @@ function SpeakerManagement() {
         </button>
       </div>
 
-      {/* Alerts */}
+
       {error && (
         <div className="speaker-alert error">
           {error}
@@ -229,7 +223,7 @@ function SpeakerManagement() {
         </div>
       )}
 
-      {/* Statistics */}
+
       <div className="speaker-stats">
         <div className="speaker-stat-card">
           <h3>Total Speakers</h3>
@@ -256,7 +250,7 @@ function SpeakerManagement() {
         </div>
       </div>
 
-      {/* Filters */}
+
       <div className="speaker-filters">
         <input
           type="text"
@@ -283,7 +277,7 @@ function SpeakerManagement() {
         </button>
       </div>
 
-      {/* Speakers Table */}
+
       {loading ? (
         <p className="speaker-message">Loading speakers...</p>
       ) : filteredSpeakers.length === 0 ? (
@@ -309,15 +303,24 @@ function SpeakerManagement() {
                   <td>
                     <div className="speaker-person">
                       {speaker.image ? (
-                        <img
-                          src={speaker.image}
-                          alt={speaker.name}
-                        />
-                      ) : (
-                        <div className="speaker-avatar">
-                          {speaker.name?.charAt(0).toUpperCase()}
-                        </div>
-                      )}
+  <>
+    <img
+      src={speaker.image}
+      alt={speaker.name}
+      onError={(event) => {
+        event.currentTarget.style.display = "none";
+        event.currentTarget.nextElementSibling.style.display = "flex";
+      }}
+    />
+    <div className="speaker-avatar" style={{ display: "none" }}>
+      {speaker.name?.charAt(0).toUpperCase()}
+    </div>
+  </>
+) : (
+  <div className="speaker-avatar">
+    {speaker.name?.charAt(0).toUpperCase()}
+  </div>
+)}
 
                       <strong>{speaker.name}</strong>
                     </div>
@@ -361,7 +364,7 @@ function SpeakerManagement() {
         </div>
       )}
 
-      {/* Create / Edit Modal */}
+
       {showForm && (
         <div className="speaker-modal-overlay">
           <div className="speaker-modal">

@@ -14,7 +14,6 @@ const {
   authorizeRoles
 } = require("../middleware/authMiddleware");
 
-// Admin Routes
 router.get(
   "/admin/all",
   protect,
@@ -29,7 +28,6 @@ router.put(
   updateSupportTicket
 );
 
-// User Routes (Attendee + Exhibitor)
 router.use(
   protect,
   authorizeRoles("attendee", "exhibitor")

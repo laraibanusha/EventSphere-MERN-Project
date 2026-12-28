@@ -345,7 +345,7 @@
   }
 }
 
-/* SPEAKER MANAGEMENT - NEON THEME */
+
 .app .speaker-stat-card,
 .app .speaker-table-wrapper,
 .app .speaker-modal,
@@ -411,4 +411,23 @@
 .app .speaker-alert.success {
   background: #12372f;
   color: #72e6b0;
+}
+
+
+.app .speaker-modal form input,
+.app .speaker-modal form select,
+.app .speaker-modal form textarea {
+  background: #101625;
+  color: #f2f5ff;
+  border-color: rgba(0, 225, 255, 0.3);
+  color-scheme: dark;
+}
+
+.app .speaker-modal form input::placeholder,
+.app .speaker-modal form textarea::placeholder {
+  color: #8493aa;
+}
+
+.app .speaker-modal-header button {
+  color: #aebbd0;
 }

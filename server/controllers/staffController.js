@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 const Staff = require("../models/Staff");
 
-// Add Staff Member
 const createStaff = async (req, res) => {
   try {
     const { name, email, phone, designation } = req.body;
@@ -32,7 +31,6 @@ const createStaff = async (req, res) => {
   }
 };
 
-// Get My Staff
 const getMyStaff = async (req, res) => {
   try {
     const staff = await Staff.find({
@@ -52,7 +50,6 @@ const getMyStaff = async (req, res) => {
   }
 };
 
-// Update Staff Member
 const updateStaff = async (req, res) => {
   try {
     const { id } = req.params;
@@ -102,7 +99,6 @@ const updateStaff = async (req, res) => {
   }
 };
 
-// Delete Staff Member
 const deleteStaff = async (req, res) => {
   try {
     const { id } = req.params;

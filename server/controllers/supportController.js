@@ -1,7 +1,6 @@
 
 const SupportTicket = require("../models/SupportTicket");
 
-// Create Support Ticket
 const createSupportTicket = async (req, res) => {
   try {
     const { subject, message, category } = req.body;
@@ -22,7 +21,6 @@ const createSupportTicket = async (req, res) => {
   }
 };
 
-// Get My Support Tickets
 const getMySupportTickets = async (req, res) => {
   try {
     const tickets = await SupportTicket.find({
@@ -40,7 +38,6 @@ const getMySupportTickets = async (req, res) => {
 };
 
 
-// Admin: Get All Support Tickets
 const getAllSupportTickets = async (req, res) => {
   try {
     const tickets = await SupportTicket.find()
@@ -57,7 +54,6 @@ const getAllSupportTickets = async (req, res) => {
   }
 };
 
-// Admin: Update Support Ticket
 const updateSupportTicket = async (req, res) => {
   try {
     const { status, adminReply } = req.body;

@@ -4,7 +4,6 @@ const Speaker = require("../models/Speaker");
 const Expo = require("../models/Expo");
 const Session = require("../models/Session");
 
-// Create Speaker
 const createSpeaker = async (req, res) => {
   try {
     const {
@@ -79,7 +78,6 @@ const createSpeaker = async (req, res) => {
   }
 };
 
-// Get All Speakers
 const getAllSpeakers = async (req, res) => {
   try {
     const filter = {};
@@ -111,7 +109,6 @@ const getAllSpeakers = async (req, res) => {
   }
 };
 
-// Update Speaker
 const updateSpeaker = async (req, res) => {
   try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
@@ -178,7 +175,6 @@ const updateSpeaker = async (req, res) => {
   }
 };
 
-// Delete Speaker
 const deleteSpeaker = async (req, res) => {
   try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {

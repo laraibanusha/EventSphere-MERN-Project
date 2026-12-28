@@ -58,7 +58,7 @@ function AttendeeManagement() {
   return (
     <div className="attendee-management">
 
-      {/* Page Heading */}
+
       <div className="attendee-heading">
         <div>
           <h1>Attendee Management</h1>
@@ -74,7 +74,7 @@ function AttendeeManagement() {
         </button>
       </div>
 
-      {/* Alerts */}
+
       {error && (
         <div className="attendee-alert attendee-error">
           {error}
@@ -87,7 +87,7 @@ function AttendeeManagement() {
         </div>
       )}
 
-      {/* Statistics */}
+
       <div className="attendee-stats-grid">
 
         <div className="attendee-stat-card">
@@ -108,7 +108,7 @@ function AttendeeManagement() {
 
       </div>
 
-      {/* Search */}
+
       <div className="attendee-toolbar">
         <input
           type="text"
@@ -118,7 +118,7 @@ function AttendeeManagement() {
         />
       </div>
 
-      {/* Attendees Table */}
+
       <div className="attendee-table-card">
 
         <div className="attendee-table-heading">
@@ -184,7 +184,7 @@ function AttendeeManagement() {
 
       </div>
 
-      {/* Attendee Details Modal */}
+
       {selectedAttendee && (
         <div
           className="attendee-modal-overlay"

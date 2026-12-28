@@ -30,13 +30,11 @@ const userSchema = new mongoose.Schema(
       default: "attendee"
     },
 
-    // Hashed password reset token
     resetPasswordToken: {
       type: String,
       select: false
     },
 
-    // Password reset token expiry
     resetPasswordExpires: {
       type: Date,
       select: false

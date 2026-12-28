@@ -304,7 +304,7 @@
   }
 }
 
-/* SUPPORT TICKET MANAGEMENT - NEON THEME */
+
 .app .support-stat-card,
 .app .support-table-wrapper,
 .app .support-modal,
@@ -371,4 +371,39 @@
 }
 .app .support-modal .support-ticket-details {
   background: #192438;
+}
+
+
+.app .support-header h2 {
+  color: #13d9ff;
+}
+
+.app .support-header p,
+.app .support-table td small {
+  color: #aebbd0;
+}
+
+.app .support-message-box {
+  background: #192438;
+  color: #e8edff;
+  border: 1px solid rgba(0, 225, 255, 0.18);
+}
+
+.app .support-message-box p,
+.app .support-ticket-details p {
+  color: #e8edff;
+}
+
+.app .support-close-btn {
+  color: #ff75b7;
+}
+
+.app .support-reply-form textarea::placeholder,
+.app .support-filters input::placeholder {
+  color: #8493aa;
+}
+
+.app .support-reply-form textarea,
+.app .support-reply-form select {
+  color-scheme: dark;
 }

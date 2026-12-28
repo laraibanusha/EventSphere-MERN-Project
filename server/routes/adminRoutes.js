@@ -11,7 +11,6 @@ const {
   getAllExpoRegistrations
 } = require("../controllers/adminController");
 
-// Admin Dashboard Profile
 router.get(
   "/dashboard",
   protect,
@@ -29,7 +28,6 @@ router.get(
   }
 );
 
-// Admin Dashboard Analytics
 router.get(
   "/dashboard/stats",
   protect,
@@ -37,7 +35,6 @@ router.get(
   getDashboardStats
 );
 
-// All Expo Registrations
 router.get(
   "/registrations",
   protect,

@@ -514,8 +514,6 @@ const downloadApplicationDocument = async (req, res) => {
       "documents._id": documentId
     };
 
-    // Exhibitors can access only their own documents.
-    // Admin can review all application documents.
 
     if (role === "exhibitor") {
       filter.exhibitor = req.user._id;
@@ -546,7 +544,6 @@ const downloadApplicationDocument = async (req, res) => {
       });
     }
 
-    // Force download rather than inline execution.
 
     res.attachment(document.originalName);
 

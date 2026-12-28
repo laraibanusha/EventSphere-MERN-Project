@@ -22,9 +22,6 @@ const emptyForm = {
 
 const MAX_FLOOR_POSITION = 100;
 
-// ======================================
-// HELPER FUNCTIONS
-// ======================================
 
 function getBoothExpoId(booth) {
   return String(
@@ -55,9 +52,6 @@ function formatFloorPosition(booth) {
   return `Row ${booth.floorRow}, Column ${booth.floorColumn}`;
 }
 
-// ======================================
-// INTERACTIVE FLOOR PLAN COMPONENT
-// ======================================
 
 function BoothFloorPlan({
   expos,
@@ -163,7 +157,7 @@ function BoothFloorPlan({
         </div>
       ) : (
         <>
-          {/* FLOOR PLAN INFORMATION */}
+
 
           <div className="booth-floor-title">
             <h4>
@@ -175,7 +169,7 @@ function BoothFloorPlan({
             )}
           </div>
 
-          {/* FLOOR PLAN STATISTICS */}
+
 
           <div className="booth-floor-summary">
             <div>
@@ -194,7 +188,7 @@ function BoothFloorPlan({
             </div>
           </div>
 
-          {/* COLOR LEGEND */}
+
 
           <div className="booth-floor-legend">
             <div className="booth-floor-legend-item">
@@ -222,7 +216,7 @@ function BoothFloorPlan({
             </div>
           </div>
 
-          {/* INTERACTIVE FLOOR GRID */}
+
 
           {positionedBooths.length === 0 ? (
             <div className="booth-floor-empty">
@@ -250,7 +244,7 @@ function BoothFloorPlan({
                     `32px repeat(${totalRows}, 100px)`,
                 }}
               >
-                {/* COLUMN HEADINGS */}
+
 
                 {Array.from(
                   { length: totalColumns },
@@ -268,7 +262,7 @@ function BoothFloorPlan({
                   )
                 )}
 
-                {/* ROW HEADINGS */}
+
 
                 {Array.from(
                   { length: totalRows },
@@ -286,7 +280,7 @@ function BoothFloorPlan({
                   )
                 )}
 
-                {/* POSITIONED BOOTHS */}
+
 
                 {positionedBooths.map((booth) => (
                   <button
@@ -334,7 +328,7 @@ function BoothFloorPlan({
             </div>
           )}
 
-          {/* UNPOSITIONED BOOTHS */}
+
 
           <div className="booth-unpositioned-section">
             <div className="booth-unpositioned-heading">
@@ -398,7 +392,7 @@ function BoothFloorPlan({
             )}
           </div>
 
-          {/* SELECTED BOOTH DETAILS */}
+
 
           {selectedBooth && (
             <div className="booth-floor-details">
@@ -502,9 +496,6 @@ function BoothFloorPlan({
   );
 }
 
-// ======================================
-// BOOTH MANAGEMENT
-// ======================================
 
 function BoothManagement() {
   const [booths, setBooths] = useState([]);
@@ -530,7 +521,6 @@ function BoothManagement() {
   const [expoFilter, setExpoFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
 
-  // Floor Plan States
 
   const [floorExpoId, setFloorExpoId] = useState("");
 
@@ -544,9 +534,6 @@ function BoothManagement() {
     Boolean(updatingStatusId) ||
     Boolean(deletingId);
 
-  // ======================================
-  // LOAD EXPOS
-  // ======================================
 
   const loadExpos = async () => {
     try {
@@ -569,9 +556,6 @@ function BoothManagement() {
     }
   };
 
-  // ======================================
-  // LOAD BOOTHS
-  // ======================================
 
   const loadBooths = async () => {
     setLoading(true);
@@ -593,7 +577,6 @@ function BoothManagement() {
     loadBooths();
   }, []);
 
-  // Scroll to the create or edit form
 
   useEffect(() => {
     if (showForm && formRef.current) {
@@ -604,9 +587,6 @@ function BoothManagement() {
     }
   }, [showForm, editingId]);
 
-  // ======================================
-  // HANDLE INPUT CHANGES
-  // ======================================
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -617,18 +597,12 @@ function BoothManagement() {
     }));
   };
 
-  // ======================================
-  // FLOOR PLAN EXPO SELECTION
-  // ======================================
 
   const handleFloorExpoChange = (expoId) => {
     setFloorExpoId(expoId);
     setSelectedFloorBoothId("");
   };
 
-  // ======================================
-  // OPEN CREATE FORM
-  // ======================================
 
   const openCreateForm = () => {
     setForm({
@@ -649,9 +623,6 @@ function BoothManagement() {
     }
   };
 
-  // ======================================
-  // OPEN EDIT FORM
-  // ======================================
 
   const openEditForm = (booth) => {
     setForm({
@@ -678,9 +649,6 @@ function BoothManagement() {
     }
   };
 
-  // ======================================
-  // CLEAR FLOOR POSITION
-  // ======================================
 
   const clearFloorPosition = () => {
     setForm((previous) => ({
@@ -690,9 +658,6 @@ function BoothManagement() {
     }));
   };
 
-  // ======================================
-  // CREATE OR UPDATE BOOTH
-  // ======================================
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -721,7 +686,6 @@ function BoothManagement() {
       return;
     }
 
-    // Validate optional floor position
 
     const hasRow =
       String(form.floorRow).trim() !== "";
@@ -765,7 +729,6 @@ function BoothManagement() {
         return;
       }
 
-      // Check if another booth already occupies this position
 
       const occupiedPosition = booths.some(
         (booth) =>
@@ -812,7 +775,6 @@ function BoothManagement() {
         setSuccess("Booth created successfully.");
       }
 
-      // Display the updated booth on its Expo floor plan
 
       setFloorExpoId(form.expo);
 
@@ -834,9 +796,6 @@ function BoothManagement() {
     }
   };
 
-  // ======================================
-  // UPDATE BOOTH STATUS DIRECTLY
-  // ======================================
 
   const handleStatusChange = async (id, newStatus) => {
     setUpdatingStatusId(id);
@@ -867,9 +826,6 @@ function BoothManagement() {
     }
   };
 
-  // ======================================
-  // DELETE BOOTH
-  // ======================================
 
   const handleDelete = async (id, boothNumber) => {
     const confirmed = window.confirm(
@@ -905,9 +861,6 @@ function BoothManagement() {
     }
   };
 
-  // ======================================
-  // CLOSE FORM
-  // ======================================
 
   const closeForm = () => {
     setShowForm(false);
@@ -916,9 +869,6 @@ function BoothManagement() {
     setError("");
   };
 
-  // ======================================
-  // SEARCH AND FILTERS
-  // ======================================
 
   const filteredBooths = booths.filter((booth) => {
     const searchText = search.toLowerCase();
@@ -946,9 +896,6 @@ function BoothManagement() {
     );
   });
 
-  // ======================================
-  // BOOTH STATISTICS
-  // ======================================
 
   const availableCount = booths.filter(
     (booth) => booth.status === "available"
@@ -984,7 +931,7 @@ function BoothManagement() {
         </button>
       </div>
 
-      {/* ALERTS */}
+
 
       {error && (
         <div
@@ -1004,7 +951,7 @@ function BoothManagement() {
         </div>
       )}
 
-      {/* BOOTH STATISTICS */}
+
 
       <div className="booth-stats-grid">
         <div className="booth-stat-card">
@@ -1028,7 +975,7 @@ function BoothManagement() {
         </div>
       </div>
 
-      {/* CREATE AND EDIT FORM */}
+
 
       {showForm && (
         <div
@@ -1056,7 +1003,7 @@ function BoothManagement() {
           <form onSubmit={handleSubmit}>
             <div className="booth-form-grid">
 
-              {/* EXPO SELECTION */}
+
 
               {!editingId && (
                 <div className="booth-field">
@@ -1104,7 +1051,7 @@ function BoothManagement() {
                 </div>
               )}
 
-              {/* BOOTH NUMBER */}
+
 
               <div className="booth-field">
                 <label htmlFor="booth-number">
@@ -1122,7 +1069,7 @@ function BoothManagement() {
                 />
               </div>
 
-              {/* BOOTH SIZE */}
+
 
               <div className="booth-field">
                 <label htmlFor="booth-size">
@@ -1151,7 +1098,7 @@ function BoothManagement() {
                 </select>
               </div>
 
-              {/* BOOTH PRICE */}
+
 
               <div className="booth-field">
                 <label htmlFor="booth-price">
@@ -1171,7 +1118,7 @@ function BoothManagement() {
                 />
               </div>
 
-              {/* BOOTH STATUS */}
+
 
               {editingId && (
                 <div className="booth-field">
@@ -1202,7 +1149,7 @@ function BoothManagement() {
               )}
             </div>
 
-            {/* FLOOR POSITION FIELDS */}
+
 
             <div className="booth-position-form">
               <div className="booth-position-form-heading">
@@ -1312,7 +1259,7 @@ function BoothManagement() {
         </div>
       )}
 
-      {/* INTERACTIVE BOOTH FLOOR PLAN */}
+
 
       <BoothFloorPlan
         expos={expos}
@@ -1326,7 +1273,7 @@ function BoothManagement() {
         busy={busy}
       />
 
-      {/* SEARCH AND FILTERS */}
+
 
       <div className="booth-toolbar">
         <input
@@ -1385,7 +1332,7 @@ function BoothManagement() {
         </button>
       </div>
 
-      {/* EXISTING BOOTH TABLE */}
+
 
       <div className="booth-table-card">
         <div className="booth-table-heading">

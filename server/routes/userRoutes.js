@@ -5,7 +5,6 @@ const router = express.Router();
 const { protect, authorizeRoles } = require("../middleware/authMiddleware");
 const { getAllAttendees } = require("../controllers/userController");
 
-// Admin: Get all registered attendees
 router.get(
   "/admin",
   protect,
@@ -13,7 +12,6 @@ router.get(
   getAllAttendees
 );
 
-// Protected user profile
 router.get("/profile", protect, (req, res) => {
   res.status(200).json({
     message: "Protected profile accessed successfully",

@@ -2,7 +2,7 @@
   box-sizing: border-box;
 }
 
-/* AUTHENTICATION */
+
 
 .exhibitor-auth-page {
   min-height: 100vh;
@@ -70,7 +70,7 @@
   margin-bottom: 25px;
 }
 
-/* FORM FIELDS */
+
 
 .exhibitor-field {
   display: flex;
@@ -110,7 +110,7 @@
   resize: vertical;
 }
 
-/* BUTTONS */
+
 
 .exhibitor-primary-btn,
 .exhibitor-secondary-btn,
@@ -179,7 +179,7 @@
   margin-left: 6px;
 }
 
-/* DASHBOARD */
+
 
 .exhibitor-dashboard {
   min-height: 100vh;
@@ -255,7 +255,7 @@
   margin: 0 0 9px;
 }
 
-/* CONTENT SECTIONS */
+
 
 .exhibitor-section {
   background: white;
@@ -287,7 +287,7 @@
   line-height: 1.5;
 }
 
-/* COMPANY PROFILE */
+
 
 .exhibitor-profile-form {
   width: 100%;
@@ -391,7 +391,7 @@
   overflow-wrap: anywhere;
 }
 
-/* EXPO AND PRODUCT CARDS */
+
 
 .exhibitor-expo-grid {
   display: grid;
@@ -488,7 +488,7 @@
   line-height: 1.6;
 }
 
-/* APPLICATIONS */
+
 
 .exhibitor-application-list {
   display: flex;
@@ -565,7 +565,7 @@
   margin: 6px 0 0;
 }
 
-/* EXISTING BOOTH RESERVATION */
+
 
 .booth-expo-select {
   max-width: 550px;
@@ -670,7 +670,7 @@
   margin-top: auto;
 }
 
-/* ALERTS AND LOADING */
+
 
 .exhibitor-alert {
   padding: 13px 16px;
@@ -698,7 +698,7 @@
   color: #64748b;
 }
 
-/* EXISTING RESPONSIVE STYLES */
+
 
 @media (max-width: 900px) {
   .exhibitor-booth-grid {
@@ -780,7 +780,7 @@
   }
 }
 
-/* EXHIBITOR SIDEBAR */
+
 
 .exhibitor-layout {
   display: flex;
@@ -948,7 +948,7 @@
   font-size: 14px;
 }
 
-/* OVERVIEW */
+
 
 .exhibitor-overview-welcome {
   padding: 30px;
@@ -1056,7 +1056,7 @@
   gap: 8px;
 }
 
-/* RESPONSIVE SIDEBAR */
+
 
 @media (max-width: 1000px) {
   .exhibitor-sidebar {
@@ -1144,7 +1144,7 @@
   }
 }
 
-/* EXISTING ATTENDEE-STYLE LAYOUT */
+
 
 .exhibitor-auth-card .exhibitor-brand,
 .exhibitor-auth-card .exhibitor-subtitle {
@@ -1404,9 +1404,7 @@
   }
 }
 
-/* ======================================
-   NEW INTERACTIVE BOOTH FLOOR PLAN
-====================================== */
+
 
 .exhibitor-floor-plan {
   min-width: 0;
@@ -1487,7 +1485,7 @@
   color: #172033;
 }
 
-/* STATUS COLORS */
+
 
 .exhibitor-floor-legend {
   display: flex;
@@ -1538,7 +1536,7 @@
   border-color: #699ee8;
 }
 
-/* FLOOR GRID */
+
 
 .exhibitor-floor-scroll {
   width: 100%;
@@ -1625,7 +1623,7 @@
   outline-offset: 2px;
 }
 
-/* UNPOSITIONED BOOTHS */
+
 
 .exhibitor-floor-unpositioned {
   margin-top: 25px;
@@ -1679,7 +1677,7 @@
   font-size: 12px;
 }
 
-/* SELECTED BOOTH DETAILS */
+
 
 .exhibitor-floor-details {
   padding: 20px;
@@ -1763,7 +1761,7 @@
   line-height: 1.6;
 }
 
-/* FLOOR PLAN RESPONSIVE LAYOUT */
+
 
 @media (max-width: 900px) {
   .exhibitor-floor-stats,
@@ -1818,9 +1816,7 @@
     grid-template-columns: 1fr;
   }
 }
-/* =========================================
-   EXHIBITOR LOGIN - EVENTSPHERE NEON THEME
-========================================= */
+
 
 .exhibitor-auth-page {
   min-height: 100vh;
@@ -1888,9 +1884,7 @@
 }
 
 
-/* =========================================
-   EXHIBITOR DASHBOARD - EVENTSPHERE NEON THEME
-========================================= */
+
 
 .exhibitor-dashboard {
   min-height: 100vh;
@@ -1903,7 +1897,7 @@
   color: #edf3ff;
 }
 
-/* SIDEBAR */
+
 .exhibitor-dashboard .exhibitor-sidebar {
   background: linear-gradient(180deg, #0c1020, #080b16) !important;
   border-right: 1px solid rgba(0, 229, 255, 0.2);
@@ -1943,7 +1937,7 @@
   color: #fff;
 }
 
-/* HEADER */
+
 .exhibitor-dashboard .exhibitor-header {
   background: rgba(10, 14, 27, 0.96) !important;
   border-bottom: 1px solid rgba(0, 229, 255, 0.18);
@@ -1965,13 +1959,13 @@
   box-shadow: 0 0 15px rgba(255, 45, 149, 0.25);
 }
 
-/* MAIN CONTENT */
+
 .exhibitor-dashboard .exhibitor-content {
   background: #070a14;
   color: #edf3ff;
 }
 
-/* CONTENT SECTIONS AND CARDS */
+
 .exhibitor-dashboard .exhibitor-section,
 .exhibitor-dashboard .exhibitor-card,
 .exhibitor-dashboard .exhibitor-stat-card,
@@ -1997,7 +1991,7 @@
   color: #b8c4d9;
 }
 
-/* INPUTS */
+
 .exhibitor-dashboard .exhibitor-content input,
 .exhibitor-dashboard .exhibitor-content select,
 .exhibitor-dashboard .exhibitor-content textarea {
@@ -2020,7 +2014,7 @@
   outline: none;
 }
 
-/* TABLES */
+
 .exhibitor-dashboard .exhibitor-content table {
   color: #eaf0ff;
   border-color: rgba(0, 229, 255, 0.15);
@@ -2041,12 +2035,114 @@
   background: rgba(0, 229, 255, 0.045);
 }
 
-/* BUTTONS */
+
 .exhibitor-dashboard .exhibitor-content button {
   transition: 0.25s ease;
 }
 
 .exhibitor-dashboard .exhibitor-content button:hover {
   filter: brightness(1.12);
+}
+
+
+
+
+.exhibitor-dashboard .exhibitor-expo-card,
+.exhibitor-dashboard .exhibitor-booth-card,
+.exhibitor-dashboard .exhibitor-application-card {
+  background: linear-gradient(145deg, #111827, #0b1120);
+  color: #edf3ff;
+  border-color: rgba(0, 229, 255, 0.2);
+}
+
+.exhibitor-dashboard .exhibitor-expo-card h3,
+.exhibitor-dashboard .exhibitor-booth-card h3,
+.exhibitor-dashboard .exhibitor-application-card h3 {
+  color: #f2f6ff;
+}
+
+.exhibitor-dashboard .exhibitor-expo-description,
+.exhibitor-dashboard .exhibitor-expo-year,
+.exhibitor-dashboard .exhibitor-application-card p,
+.exhibitor-dashboard .exhibitor-application-date {
+  color: #aebbd0;
+}
+
+.exhibitor-dashboard .exhibitor-expo-meta {
+  border-color: rgba(0, 229, 255, 0.18);
+}
+
+.exhibitor-dashboard .exhibitor-empty {
+  background: #101827;
+  color: #b8c4d9;
+  border-color: rgba(0, 229, 255, 0.3);
+}
+
+.exhibitor-dashboard .exhibitor-admin-remarks {
+  background: #182235;
+  border-left-color: #d4af37;
+}
+
+.exhibitor-dashboard .exhibitor-admin-remarks strong {
+  color: #f1d58a;
+}
+
+.exhibitor-dashboard .exhibitor-disabled-btn {
+  background: #252d3c;
+  color: #aebbd0;
+}
+
+.exhibitor-dashboard .exhibitor-floor-plan {
+  background: #101729;
+  border-color: rgba(0, 229, 255, 0.25);
+}
+
+.exhibitor-dashboard .exhibitor-floor-heading h3,
+.exhibitor-dashboard .exhibitor-floor-expo-title h4,
+.exhibitor-dashboard .exhibitor-floor-stat strong,
+.exhibitor-dashboard .exhibitor-floor-unpositioned h4,
+.exhibitor-dashboard .exhibitor-floor-details-top h4 {
+  color: #f2f6ff;
+}
+
+.exhibitor-dashboard .exhibitor-floor-heading p,
+.exhibitor-dashboard .exhibitor-floor-expo-title p,
+.exhibitor-dashboard .exhibitor-floor-stat span,
+.exhibitor-dashboard .exhibitor-floor-unpositioned p,
+.exhibitor-dashboard .exhibitor-floor-axis,
+.exhibitor-dashboard .exhibitor-floor-legend-item {
+  color: #aebbd0;
+}
+
+.exhibitor-dashboard .exhibitor-floor-expo-title,
+.exhibitor-dashboard .exhibitor-floor-stat {
+  background: #182235;
+  border-color: rgba(0, 229, 255, 0.18);
+}
+
+.exhibitor-dashboard .exhibitor-floor-scroll {
+  background: #080e1c;
+  border-color: rgba(0, 229, 255, 0.2);
+}
+
+.exhibitor-dashboard .exhibitor-floor-details {
+  background: #151d2d;
+  border-color: rgba(212, 175, 55, 0.65);
+  color: #edf3ff;
+}
+
+.exhibitor-dashboard .exhibitor-floor-details-top {
+  border-bottom-color: rgba(0, 229, 255, 0.2);
+}
+
+.exhibitor-dashboard .exhibitor-expo-card:hover,
+.exhibitor-dashboard .exhibitor-booth-card:hover {
+  border-color: rgba(0, 229, 255, 0.55);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.09);
+}
+
+
+.exhibitor-dashboard .exhibitor-floor-stat span {
+  color: #aebbd0;
 }
 

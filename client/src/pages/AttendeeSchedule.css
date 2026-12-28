@@ -3863,7 +3863,7 @@
 .attendee-page .directory-exhibitor-card { background: #111827 !important; color: #f2f5ff !important; border-color: rgba(0,225,255,.25) !important; }
 
 .attendee-page .directory-exhibitor-card:hover { border-color: #ff2d95 !important; box-shadow: 0 0 16px #ff2d9533; }
-/* Attendee Expo Selector - Neon Theme */
+
 .attendee-dashboard-layout .attendee-expo-selector {
   background: #101522 !important;
   border-color: rgba(0, 225, 255, 0.3) !important;
@@ -3883,4 +3883,51 @@
 .attendee-dashboard-layout .attendee-expo-selector select:focus {
   border-color: #ff2d95 !important;
   box-shadow: 0 0 0 3px rgba(255, 45, 149, 0.15) !important;
+}
+
+.attendee-dashboard-layout .attendee-directory .directory-exhibitor-card,
+.attendee-dashboard-layout .attendee-directory .directory-product-card,
+.attendee-dashboard-layout .attendee-session-module .attendee-session-card,
+.attendee-dashboard-layout .attendee-planner .planner-card {
+  background: linear-gradient(145deg, #111827, #0b1120);
+  color: #edf3ff;
+  border-color: rgba(0, 225, 255, 0.22);
+}
+
+.attendee-dashboard-layout .attendee-directory .directory-card-stats > div,
+.attendee-dashboard-layout .attendee-directory .directory-profile-stats > div,
+.attendee-dashboard-layout .attendee-planner .planner-filters,
+.attendee-dashboard-layout .attendee-planner .planner-summary > div {
+  background: #101827;
+  color: #edf3ff;
+  border-color: rgba(0, 225, 255, 0.18);
+}
+
+.attendee-dashboard-layout .attendee-directory .directory-company-name h3,
+.attendee-dashboard-layout .attendee-directory .directory-card-stats strong,
+.attendee-dashboard-layout .attendee-planner .planner-card h3,
+.attendee-dashboard-layout .attendee-planner .planner-summary strong,
+.attendee-dashboard-layout .attendee-session-module .session-overview-grid strong {
+  color: #f2f6ff;
+}
+
+.attendee-dashboard-layout .attendee-directory .directory-card-description,
+.attendee-dashboard-layout .attendee-directory .directory-card-stats span,
+.attendee-dashboard-layout .attendee-directory .directory-profile-stats span,
+.attendee-dashboard-layout .attendee-planner .planner-summary span {
+  color: #aebbd0;
+}
+
+.attendee-dashboard-layout .attendee-directory .directory-product-image {
+  background: #0c1422;
+  color: #aebbd0;
+  border-color: rgba(0, 225, 255, 0.18);
+}
+
+.attendee-dashboard-layout .attendee-directory .directory-exhibitor-card:hover,
+.attendee-dashboard-layout .attendee-directory .directory-product-card:hover,
+.attendee-dashboard-layout .attendee-session-module .attendee-session-card:hover,
+.attendee-dashboard-layout .attendee-planner .planner-card:hover {
+  border-color: rgba(0, 225, 255, 0.55);
+  box-shadow: 0 0 18px rgba(0, 225, 255, 0.09);
 }

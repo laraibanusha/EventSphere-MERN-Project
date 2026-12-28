@@ -1,7 +1,6 @@
 
 const User = require("../models/User");
 
-// Get all registered attendees (Admin only)
 const getAllAttendees = async (req, res) => {
   try {
     const attendees = await User.find({ role: "attendee" })

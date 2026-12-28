@@ -24,7 +24,6 @@ const sessionRegistrationSchema = new mongoose.Schema(
   }
 );
 
-// One attendee can have only one registration per session
 sessionRegistrationSchema.index(
   { attendee: 1, session: 1 },
   { unique: true }

@@ -41,7 +41,6 @@ function ExpoManagement() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
-  // Fetch all Expos
   const loadExpos = async () => {
     setLoading(true);
     setError("");
@@ -60,7 +59,6 @@ function ExpoManagement() {
     loadExpos();
   }, []);
 
-  // Handle form inputs
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -70,7 +68,6 @@ function ExpoManagement() {
     }));
   };
 
-  // Open Create Form
   const openCreateForm = () => {
     setForm(emptyForm);
     setEditingId(null);
@@ -79,7 +76,6 @@ function ExpoManagement() {
     setSuccess("");
   };
 
-  // Open Edit Form
   const openEditForm = (expo) => {
     setForm({
       title: expo.title || "",
@@ -98,7 +94,6 @@ function ExpoManagement() {
     setSuccess("");
   };
 
-  // Create or Update Expo
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -156,7 +151,6 @@ function ExpoManagement() {
     }
   };
 
-  // Update Expo Status Directly From Table
   const handleStatusChange = async (id, newStatus) => {
     setUpdatingStatusId(id);
     setError("");
@@ -177,7 +171,6 @@ function ExpoManagement() {
     }
   };
 
-  // Delete Expo
   const handleDelete = async (id, title) => {
     const confirmed = window.confirm(
       `Are you sure you want to delete "${title}"?`
@@ -197,7 +190,6 @@ function ExpoManagement() {
     }
   };
 
-  // Search and Status Filter
   const filteredExpos = expos.filter((expo) => {
     const searchText = search.toLowerCase();
 
@@ -212,7 +204,6 @@ function ExpoManagement() {
     return matchesSearch && matchesStatus;
   });
 
-  // Close Form
   const closeForm = () => {
     setShowForm(false);
     setEditingId(null);
@@ -248,7 +239,7 @@ function ExpoManagement() {
         </div>
       )}
 
-      {/* Create and Edit Form */}
+
       {showForm && (
         <div className="expo-form-card">
           <div className="expo-form-heading">
@@ -386,7 +377,7 @@ function ExpoManagement() {
         </div>
       )}
 
-      {/* Search and Filter */}
+
       <div className="expo-toolbar">
         <input
           type="search"
@@ -415,7 +406,7 @@ function ExpoManagement() {
         </button>
       </div>
 
-      {/* Expo Table */}
+
       <div className="expo-table-card">
         <div className="expo-table-heading">
           <h3>All Expos</h3>

@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 const Product = require("../models/Product");
 
-// Handle validation and duplicate key errors
 const handleProductError = (res, error) => {
   if (
     error.name === "ValidationError" ||
@@ -20,7 +19,6 @@ const handleProductError = (res, error) => {
   });
 };
 
-// Add Product
 const createProduct = async (req, res) => {
   try {
     const {
@@ -60,7 +58,6 @@ const createProduct = async (req, res) => {
   }
 };
 
-// Get My Products
 const getMyProducts = async (req, res) => {
   try {
     const products = await Product.find({
@@ -77,7 +74,6 @@ const getMyProducts = async (req, res) => {
   }
 };
 
-// Update Product
 const updateProduct = async (req, res) => {
   try {
     const { id } = req.params;
@@ -125,7 +121,6 @@ const updateProduct = async (req, res) => {
   }
 };
 
-// Delete Product
 const deleteProduct = async (req, res) => {
   try {
     const { id } = req.params;

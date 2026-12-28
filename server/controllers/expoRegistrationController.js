@@ -3,7 +3,6 @@ const mongoose = require("mongoose");
 const Expo = require("../models/Expo");
 const ExpoRegistration = require("../models/ExpoRegistration");
 
-// Get Published Expos
 const getPublishedExpos = async (req, res) => {
   try {
     const expos = await Expo.find({
@@ -23,7 +22,6 @@ const getPublishedExpos = async (req, res) => {
   }
 };
 
-// Register for an Expo
 const registerForExpo = async (req, res) => {
   try {
     const { expoId } = req.body;
@@ -54,7 +52,6 @@ const registerForExpo = async (req, res) => {
       });
     }
 
-    // Check registration deadline for new and restored registrations
     if (
       expo.registrationDeadline &&
       new Date() > new Date(expo.registrationDeadline)
@@ -108,7 +105,6 @@ const registerForExpo = async (req, res) => {
   }
 };
 
-// Get My Registered Expos
 const getMyRegistrations = async (req, res) => {
   try {
     const registrations = await ExpoRegistration.find({
@@ -131,7 +127,6 @@ const getMyRegistrations = async (req, res) => {
   }
 };
 
-// Cancel Expo Registration
 const cancelRegistration = async (req, res) => {
   try {
     const { id } = req.params;
